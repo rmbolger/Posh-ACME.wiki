@@ -1,1 +1,1 @@
-TODO
+One of the more common problems using DNS challenge validation with ACME is when the ACME server thinks your TXT records either don't exist or are invalid.
