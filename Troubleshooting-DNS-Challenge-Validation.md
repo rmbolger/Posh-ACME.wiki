@@ -3,6 +3,7 @@
 - [Overview](#overview)
 - [Querying TXT records](#querying-txt-records)
 - [DNS Propagation Delays](#dns-propagation-delays)
+- [Internal vs External DNS](#internal-vs-external-dns)
 
 ## Overview
 
@@ -52,8 +53,14 @@ And rather than just blindly increasing the delay when you're having a problem, 
 
 - Manually create a record
 - Start a timer
-- Query the record with nslookup or dig every few seconds until you see the change
+- Query the record every few seconds until you see the change
 - Make a note of the total time
 - Add a 30 second buffer or so and use that value for `-DnsSleep`
 
 If you never see the change, it's possible you're having a different problem.
+
+## Internal vs External DNS
+
+Particularly in business environments, it is common to have a [split-brain](https://en.wikipedia.org/wiki/Split-horizon_DNS) DNS architecture which basically means there might be two different "views" of a particular zone, one internal and one external. The internal view might resolve `example.com` to an internal IP like `10.0.0.50`. But the external view for the same name might resolve to public IP like `203.0.113.50`.
+
+Make sure that you only add your DNS challenge TXT records to the External view because that's the one the ACME server will be able to see.
