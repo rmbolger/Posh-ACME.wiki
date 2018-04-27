@@ -1,22 +1,54 @@
-# Overview
+# Troubleshooting DNS Challenge Validation
+
+- [Overview](#overview)
+- [Querying TXT records](#querying-txt-records)
+- [DNS Propagation Delays](#dns-propagation-delays)
+
+## Overview
 
 One of the more common problems using DNS challenge validation with ACME is when the server thinks your TXT records either don't exist or are invalid. There are a number of reasons why this might be the case and in this guide, we'll go over some of the possibilities. But first, let's review how to query TXT records.
 
-# Querying TXT records
+## Querying TXT records
 
 `nslookup` is the primary tool most people use to do DNS queries from Windows because it's installed by default and available on every Windows OS since basically forever. PowerShell has `Resolve-DnsName` but only since Windows 8/2012. So we'll focus on `nslookup` for now.
 
 ```
-TODO
+C:\>nslookup -q=txt _acme-challenge.example.com
 ```
 
-# DNS Propagation Delays
+This is the basic command that will query your local DNS server. But it's usually wise to specifically query a public DNS resolver like Google (8.8.8.8) or CloudFlare (1.1.1.1) in case you're in a [split-brain](https://en.wikipedia.org/wiki/Split-horizon_DNS) DNS environment. However, some businesses are starting to deploy firewall that block outbound DNS requests like this. So make sure you are able to query a known good record before tearing your hair out troubleshooting the record you're having trouble with. Here's how to explicitly query an external resolver.
+
+```
+C:\>nslookup -q=txt _acme-challenge.example.com @1.1.1.1
+```
+
+If the query was successful, the output might look something like this:
+
+```
+Server:  1dot1dot1dot1.cloudflare-dns.com
+Address:  1.1.1.1
+
+Non-authoritative answer:
+_acme-challenge.example.com    text =
+
+        "asdfa7sdcv6qn4klav7127134"
+```
+
+Otherwise, it will be more like this:
+```
+Server:  1dot1dot1dot1.cloudflare-dns.com
+Address:  1.1.1.1
+
+*** 1dot1dot1dot1.cloudflare-dns.com can't find _acme-challenge.example.com: Non-existent domain
+```
+
+## DNS Propagation Delays
 
 In many environments, the DNS server you are adding records to is not the same server that the Internet is sending queries to. Depending on the server and the DNS architecture, there may be both database replication delays and DNS zone transfer delays to slave servers.
 
-By default, Posh-ACME sleeps for 2 minutes after writing TXT records for a certificate before it tells the ACME server to try and validate them. But 2 minutes might not be long enough for your particular environment. In that case, you can use the `-DnsSleep` parameter to modify the default sleep time. It takes a value in seconds. So if you needed 5 minutes, you'd use `-DnsSleep 300`.
+By default, Posh-ACME sleeps for 2 minutes after writing TXT records for a certificate before it asks the ACME server to validate them. But 2 minutes might not be long enough for your particular environment. In that case, use the `-DnsSleep` parameter to modify the default sleep time. It takes a value in seconds. So if you needed 5 minutes, you'd use `-DnsSleep 300`.
 
-And rather than just blindly cranking up the delay when you're having a problem, it's a good idea to actually measure instead.
+And rather than just blindly increasing the delay when you're having a problem, it's a good idea to actually measure instead.
 
 - Manually create a record
 - Start a timer
