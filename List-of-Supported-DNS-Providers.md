@@ -2,8 +2,8 @@
 
 Plugin | Provider | Guide
 --- | --- | ---
-AcmeDns | [acme-dns](https://github.com/joohoi/acme-dns) | 
-Azure | [Microsoft Azure DNS](https://azure.microsoft.com/en-us/services/dns/) | 
+AcmeDns | [acme-dns](https://github.com/joohoi/acme-dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/AcmeDns-Readme.md)
+Azure | [Microsoft Azure DNS](https://azure.microsoft.com/en-us/services/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Azure-Readme.md)
 DOcean | [Digital Ocean](https://www.digitalocean.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DOcean-Readme.md)
 GCloud | [Google Cloud DNS](https://cloud.google.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GCloud-Readme.md)
 Infoblox | [Infoblox NIOS](https://www.infoblox.com) | 
