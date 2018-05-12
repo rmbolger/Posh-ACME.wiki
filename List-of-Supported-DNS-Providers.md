@@ -1,5 +1,7 @@
 # List of Supported DNS Providers
 
+To request support for a particular DNS provider, please submit an [issue](https://github.com/rmbolger/Posh-ACME/issues). Pull requests for new plugins are also welcome and appreciated. See the [plugin development guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/README.md) for more info.
+
 Plugin | Provider | Guide
 --- | --- | ---
 AcmeDns | [acme-dns](https://github.com/joohoi/acme-dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/AcmeDns-Readme.md)
