@@ -17,7 +17,7 @@ One of the more common problems using DNS challenge validation with ACME is when
 C:\>nslookup -q=txt _acme-challenge.example.com
 ```
 
-This is the basic command that will query your local DNS server. But it's usually wise to specifically query a public DNS resolver like Google (8.8.8.8) or CloudFlare (1.1.1.1) in case you're in a [split-brain](https://en.wikipedia.org/wiki/Split-horizon_DNS) DNS environment. However, some businesses are starting to deploy firewall that block outbound DNS requests like this. So make sure you are able to query a known good record before tearing your hair out troubleshooting the record you're having trouble with. Here's how to explicitly query an external resolver.
+This is the basic command that will query your local DNS server. But it's usually wise to specifically query a public DNS resolver like Google (8.8.8.8) or CloudFlare (1.1.1.1) in case you're in a [split-brain](https://en.wikipedia.org/wiki/Split-horizon_DNS) DNS environment. However, some businesses are starting to deploy firewalls that block outbound DNS requests like this. So make sure you are able to query a known good record before tearing your hair out troubleshooting the record you're having trouble with. Here's how to explicitly query an external resolver.
 
 ```
 C:\>nslookup -q=txt _acme-challenge.example.com @1.1.1.1
