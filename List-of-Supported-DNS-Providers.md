@@ -10,6 +10,7 @@ Cloudflare | [Cloudflare DNS](https://www.cloudflare.com/dns) | [Usage Guide](ht
 DMEasy<sup>[1](#dev)</sup> | [DNS Made Easy](https://dnsmadeeasy.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DMEasy-Readme.md)
 DOcean | [Digital Ocean](https://www.digitalocean.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DOcean-Readme.md)
 GCloud | [Google Cloud DNS](https://cloud.google.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GCloud-Readme.md)
+GoDaddy<sup>[1](#dev)</sup> | [GoDaddy](https://www.godaddy.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GoDaddy-Readme.md)
 Infoblox | [Infoblox NIOS](https://www.infoblox.com) | 
 Manual | Manual Record Creation | 
 Route53 | [AWS Route53](https://aws.amazon.com/route53/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Route53-Readme.md)
