@@ -24,4 +24,4 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide
 --- | --- | ---
-
+Zonomi | [Zonomi DNS](https://zonomi.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Zonomi-Readme.md)
