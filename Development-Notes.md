@@ -14,14 +14,6 @@ And it does look like the native .NET BCL will be getting better crypto-wise soo
 
 P.S. Totally not trying to rag on BouncyCastle here. I can't imaging trying to maintain an open source crypto library, particularly one that works largely the same between two different languages. I'm hugely grateful to that team. I just wish I didn't have to spend so much time searching for examples and tracing the source in Visual Studio to figure out how to do stuff.
 
-## Can't use EC Keys on PowerShell Core
-
-~~In .NET Core 2.0 which is what is distributed with PowerShell Core 6, the [`ECDsaOpenSsl`](https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.ecdsaopenssl) implementation is missing the `SignData` method which means we can't sign stuff using EC-based keys on non-Windows platforms.~~
-
-~~Additionally, [`ECDsaCng`](https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.ecdsacng?view=netcore-2.0) in PowerShell Core on Windows has the [`SignData`](https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.ecdsacng.signdata?view=netcore-2.0) method, but I can't get it to work for some reason. The same code that works in Desktop edition throws an exception in Core, *"Cannot find an overload for "SignData" and the argument count: "1"."* If anyone knows what I'm doing wrong here, I'd love to hear about it.~~
-
-Update 2018-05-19: I figured out what I was doing wrong with EC keys on Core and now I'm re-visiting whether I can make everything Core compatible. Wish me luck.
-
 ## instdev.ps1 script throws Copy-Item error
 
 It's a known PowerShell limitation that once a DLL has been loaded into the session's AppDomain, there's no way to unload it. So if you're working on the module and using the instdev.ps1 script to synchronize changes and reload, you'll get an error because it can't overwrite the in-use BouncyCastle DLL. This should be fine to ignore because they BouncyCastle library shouldn't be changing very often. The other option is to close the existing PowerShell session and start a new one.
