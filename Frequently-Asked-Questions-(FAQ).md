@@ -21,3 +21,7 @@ This can happen if you try to copy the Posh-ACME profile folder to a different W
 ## Unable to load DLL 'CRYPT32.dll'
 
 This error is currently generated in PowerShell Core 6.0.x on non-Windows OSes due to [this PowerShell issue](https://github.com/PowerShell/PowerShell/issues/1654). It should only affect a subset of the DNS plugins. Check the [[List of Supported DNS Providers]] for more info on Core compatibility.
+
+## Access is denied
+
+The most common reason this error shows up is that you used the `-Install` parameter with `New-PACertificate` and you're not running PowerShell as an elevated process (Run as Administrator). Both the original call to `New-PACertificate` and any subsequent calls to `Submit-Renewal` need to run elevated for the module to install the resulting certificate.
