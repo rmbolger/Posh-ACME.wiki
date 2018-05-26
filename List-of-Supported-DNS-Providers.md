@@ -26,6 +26,7 @@ These plugins have been committed to the master branch and are pending inclusion
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 DNSimple | [DNSimple DNS](https://dnsimple.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSimple-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
+LuaDns | [LuaDns](https://www.luadns.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/LuaDns-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
 
 
 ## Notes
