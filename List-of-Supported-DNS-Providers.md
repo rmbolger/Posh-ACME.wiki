@@ -27,7 +27,7 @@ Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 DNSimple | [DNSimple DNS](https://dnsimple.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSimple-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
 LuaDns | [LuaDns](https://www.luadns.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/LuaDns-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
-
+NS1 | [NS1 DNS](https://ns1.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NS1-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
 
 ## Notes
 
