@@ -4,6 +4,7 @@
 - [Querying TXT records](#querying-txt-records)
 - [DNS Propagation Delays](#dns-propagation-delays)
 - [Internal vs External DNS](#internal-vs-external-dns)
+- [CAA Record Issues](#caa-record-issues)
 
 ## Overview
 
@@ -64,3 +65,7 @@ If you never see the change, it's possible you're having a different problem.
 Particularly in business environments, it is common to have a [split-brain](https://en.wikipedia.org/wiki/Split-horizon_DNS) DNS architecture which basically means there might be two different "views" of a particular zone, one internal and one external. The internal view might resolve `example.com` to an internal IP like `10.0.0.50`. But the external view for the same name might resolve to public IP like `203.0.113.50`.
 
 Make sure that you only add your DNS challenge TXT records to the External view because that's the one the ACME server will be able to see.
+
+## CAA Record Issues
+
+CAA is a relatively new type of DNS record that allows site owners to specify which Certificate Authorities (CAs) are allowed to issue certificates containing their domain names. Let's Encrypt, being a well behaved CA, tries to validate CAA records before issuing a certificate for a domain. So if you have a CAA record that is not correctly set to to allow Let's Encrypt, your challenge validation would fail. But there are a number of reasons why it might fail even if you are not using CAA records in your zone. Check Let's Encrypt's [CAA document](https://letsencrypt.org/docs/caa/) for more information.
