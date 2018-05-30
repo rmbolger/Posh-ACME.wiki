@@ -28,6 +28,7 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
+Linode | [Linode DNS](https://www.linode.com/dns-manager) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Linode-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
 
 ## Notes
 
