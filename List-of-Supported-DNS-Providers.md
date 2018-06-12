@@ -7,7 +7,7 @@ To request support for a particular DNS provider, please submit an [issue](https
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 AcmeDns | [acme-dns](https://github.com/joohoi/acme-dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/AcmeDns-Readme.md) | Yes
-Azure | [Microsoft Azure DNS](https://azure.microsoft.com/en-us/services/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Azure-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
+Azure | [Microsoft Azure DNS](https://azure.microsoft.com/en-us/services/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Azure-Readme.md) | Yes<sup>[3](#r53)</sup>
 Cloudflare | [Cloudflare DNS](https://www.cloudflare.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Cloudflare-Readme.md) | Yes
 DMEasy | [DNS Made Easy](https://dnsmadeeasy.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DMEasy-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
 DNSimple | [DNSimple DNS](https://dnsimple.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSimple-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
@@ -34,4 +34,6 @@ Plugin | Provider | Guide | Core Compatible
 
  - <a name="nonwin">1</a>: Due to a [known issue](https://github.com/PowerShell/PowerShell/issues/1654) in PowerShell Core 6.0 for non-Windows OSes, this plugin currently only works properly on PowerShell Core for Windows. There's a chance this might be fixed in PowerShell Core 6.1.
 
- - <a name="r53">2</a>: This plugin only works on non-Windows OSes if you use the `R53ProfileName` method of specifying credentials rather than `R53AccessKey` and `R53SecretKey`.
+ - <a name="r53">2</a>: Route53 only works on non-Windows OSes if you use the `R53ProfileName` method of specifying credentials rather than `R53AccessKey` and `R53SecretKey`.
+
+ - <a name="azure">3</a>: Azure only works on non-Windows OSes if you use the `AZAccessToken` or `AZUseIMDS` method of authentication.
