@@ -33,7 +33,7 @@ Dynu | [Dynu DNS](https://www.dynu.com) | [Usage Guide](https://github.com/rmbol
 
 ## Notes
 
- - <a name="nonwin">1</a>: Due to a [known issue](https://github.com/PowerShell/PowerShell/issues/1654) in PowerShell Core 6.0 for non-Windows OSes, this plugin currently only works properly on PowerShell Core for Windows. There's a chance this might be fixed in PowerShell Core 6.1.
+ - <a name="nonwin">1</a>: Due to a [known issue](https://github.com/PowerShell/PowerShell/issues/1654) in PowerShell Core 6.0 for non-Windows OSes, this plugin currently only works properly on PowerShell Core for Windows.
 
  - <a name="r53">2</a>: Route53 only works on non-Windows OSes if you use the `R53ProfileName` method of specifying credentials rather than `R53AccessKey` and `R53SecretKey`.
 
