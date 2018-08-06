@@ -13,7 +13,7 @@ Azure | [Microsoft Azure DNS](https://azure.microsoft.com/en-us/services/dns/) |
 Cloudflare | [Cloudflare DNS](https://www.cloudflare.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Cloudflare-Readme.md) | Yes
 DMEasy | [DNS Made Easy](https://dnsmadeeasy.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DMEasy-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
 DNSimple | [DNSimple DNS](https://dnsimple.com/r/c9b80a2f227e49) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSimple-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
-DOcean | [Digital Ocean](https://www.digitalocean.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DOcean-Readme.md) | Yes
+DOcean | [Digital Ocean](https://m.do.co/c/d515942ef761) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DOcean-Readme.md) | Yes
 Dynu | [Dynu DNS](https://www.dynu.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dynu-Readme.md) | Yes
 GCloud | [Google Cloud DNS](https://cloud.google.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GCloud-Readme.md) | Yes
 GoDaddy | [GoDaddy](https://www.godaddy.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GoDaddy-Readme.md) | Yes
