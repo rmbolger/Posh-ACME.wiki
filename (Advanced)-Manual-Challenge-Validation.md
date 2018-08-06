@@ -4,6 +4,7 @@
 - [Server Selection](#server-selection)
 - [Account Setup](#account-setup)
 - [Create an Order](#create-an-order)
+- [Authorizations and Challenges](#authorizations-and-challenges)
 
 ## Intro
 
@@ -36,5 +37,23 @@ New-PAAccount -AcceptTOS -Contact 'me@example.com'
 ```
 
 ## Create an Order
+
+The only required parameter for a new order is the set of names you want included in the certificate. Optional parameters include things like `-KeyLength` to change the private key type/size, `-Install` which tells Posh-ACME to automatically store the signed cert in the Windows certificate store *(requires local admin)*, and `-PfxPass` which lets you set the decryption password for the certificate PFX file.
+
+In this example, we're not going to create a wildcard cert because they [require using DNS challenge validation](https://community.letsencrypt.org/t/acme-v2-and-wildcard-certificate-support-is-live/55579) and we're going to be dealing with HTTP challenges.
+
+```powershell
+New-PAOrder 'site1.example.com','site2.example.com'
+```
+
+Assuming you didn't use names that were previously validated on this account, you should get output that looks something like this where the status is `pending`. If the status is `ready`, create an order with different names that haven't been previously validated.
+
+```
+MainDomain        status  KeyLength SANs              OCSPMustStaple CertExpires
+----------        ------  --------- ----              -------------- -----------
+site1.example.com pending 2048      site2.example.com False
+```
+
+## Authorizations and Challenges
 
 TODO
