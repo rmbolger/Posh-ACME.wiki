@@ -8,4 +8,6 @@ Welcome to the Posh-ACME wiki!
 
 [[Troubleshooting DNS Challenge Validation]]
 
+[[(Advanced) Manual HTTP Challenge Validation]]
+
 [[Development Notes]]
