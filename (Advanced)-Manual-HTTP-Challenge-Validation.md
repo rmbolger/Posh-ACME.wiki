@@ -1,4 +1,4 @@
-# (Advanced) Manual Challenge Validation
+# (Advanced) Manual HTTP Challenge Validation
 
 - [Intro](#intro)
 - [Server Selection](#server-selection)
@@ -56,4 +56,44 @@ site1.example.com pending 2048      site2.example.com False
 
 ## Authorizations and Challenges
 
-TODO
+The distinction between an order, authorization, and challenge can be confusing if you're not familiar with the ACME protocol. So let's clarify first. An order is a request for a certificate that contains one or more "identifiers", otherwise known as names like `site1.example.com`. Each identifier in an order has an authorization object associated with it that indicates whether this account is authorized to get a cert for that name. New authorizations start in a pending state awaiting the client to complete a challenge associated with that authorization. Each authorization can have multiple different challenges (DNS, HTTP, etc) that indicate the different methods the ACME server will accept to prove ownership of the name. You only need to complete one of the offered challenges in order to satisfy an authorization.
+
+### Retrieve Auth and Challenge details
+
+`Get-PAAuthorizations` can be used with the output of `Get-PAOrder` to retrieve the current set of authorizations (and their challenges) for an order. So lets put those details into a variable and display them.
+
+```powershell
+$auths = Get-PAOrder | Get-PAAuthorizations
+$auths
+```
+
+This should give an output that looks something like this. The first status column is the overall status of the authorization. The last two columns are the status of the `dns-01` and `http-01` challenges. Normally the challenge specific details are buried a bit deeper in the challenges property, but Posh-ACME tries to help by pulling out the important bits into properties on root object.
+
+```
+fqdn              status  Expires              DNS01Status HTTP01Status
+----              ------  -------              ----------- ------------
+site1.example.com pending 8/13/2018 9:52:23 AM pending     pending
+site2.example.com pending 8/13/2018 9:52:23 AM pending     pending
+```
+
+Let's take a look at the full details of one of the authorization objects by running `$auths[0] | fl`. You should get an output like this:
+
+```
+identifier   : @{type=dns; value=site1.example.com}
+status       : pending
+expires      : 2018-08-13T16:52:23Z
+challenges   : {@{type=dns-01; status=pending; url=https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH_ID>/<DNS_CHAL_ID>; token=<DNS_TOKEN>},
+               @{type=http-01; status=pending; url=https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH_ID>/<HTTP_CHAL_ID>; token=<HTTP_TOKEN>},
+               @{type=tls-alpn-01; status=pending; url=https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH_ID>/<ALPN_CHAL_ID>; token=<ALPN_TOKEN>}}
+DNSId        : site1.mrn.dvolve.net
+fqdn         : site1.mrn.dvolve.net
+location     : https://acme-staging-v02.api.letsencrypt.org/acme/authz/<AUTH_ID>
+DNS01Status  : pending
+DNS01Url     : https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH_ID>/<DNS_CHAL_ID>
+DNS01Token   : <DNS_TOKEN>
+HTTP01Status : pending
+HTTP01Url    : https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH_ID>/<HTTP_CHAL_ID>
+HTTP01Token  : <HTTP_TOKEN>
+```
+
+The things we care about in this example are the `HTTP01Url` and `HTTP01Token` properties. The token value is what we're going to use to prove we control this identifier. The URL is how we inform the ACME server that it should perform the validation check for the challenge.
