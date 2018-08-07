@@ -5,12 +5,16 @@
 - [Account Setup](#account-setup)
 - [Create an Order](#create-an-order)
 - [Authorizations and Challenges](#authorizations-and-challenges)
+- [Publishing an HTTP Challenge](#publishing-an-http-challenge)
+- [Notify the ACME Server](#notify-the-acme-server)
+- [Finishing Up](#finishing-up)
+- [Debugging Challenge Failures](#debugging-challenge-failures)
 
 ## Intro
 
-The beauty of the ACME protocol is that it's a [*(draft)* open standard](https://tools.ietf.org/html/draft-ietf-acme-acme). And while Posh-ACME primarily targets users who want to avoid understanding all of the protocol complexity, it also exposes functions that allow you to do things a bit closer to the protocol level than just running `New-PACertificate` and `Submit-Renewal`. This can enable more advanced automation scenarios and allow you to support additional challenge types that the module doesn't directly support yet. This tutorial will focus on the latter and walk through how to generate a certificate using the `http-01` challenge.
+The beauty of the ACME protocol is that it's an [open standard](https://tools.ietf.org/html/draft-ietf-acme-acme). And while Posh-ACME primarily targets users who want to avoid understanding all of the protocol complexity, it also exposes functions that allow you to do things a bit closer to the protocol level than just running `New-PACertificate` and `Submit-Renewal`. This can enable more advanced automation scenarios and allow you to support additional challenge types that the module doesn't directly support yet. This tutorial will focus on the latter and walk through how to generate a certificate using the `http-01` challenge.
 
-From a high level, the ACME conversation looks something like this:
+From a high level, the ACME conversation looks more or less like this:
 
 - Create an account
 - Create a certificate order
@@ -58,8 +62,6 @@ site1.example.com pending 2048      site2.example.com False
 
 The distinction between an order, authorization, and challenge can be confusing if you're not familiar with the ACME protocol. So let's clarify first. An order is a request for a certificate that contains one or more "identifiers", otherwise known as names like `site1.example.com`. Each identifier in an order has an authorization object associated with it that indicates whether this account is authorized to get a cert for that name. New authorizations start in a pending state awaiting the client to complete a challenge associated with that authorization. Each authorization can have multiple different challenges (DNS, HTTP, etc) that indicate the different methods the ACME server will accept to prove ownership of the name. You only need to complete one of the offered challenges in order to satisfy an authorization.
 
-### Retrieve Auth and Challenge details
-
 `Get-PAAuthorizations` can be used with the output of `Get-PAOrder` to retrieve the current set of authorizations (and their challenges) for an order. So lets put those details into a variable and display them.
 
 ```powershell
@@ -97,3 +99,65 @@ HTTP01Token  : <HTTP_TOKEN>
 ```
 
 The things we care about in this example are the `HTTP01Url` and `HTTP01Token` properties. The token value is what we're going to use to prove we control this identifier. The URL is how we inform the ACME server that it should perform the validation check for the challenge.
+
+## Publishing an HTTP Challenge
+
+There are two things you need to satisfy an HTTP challenge, the URL being requested and the HTTP response body the ACME server expects. The URL is comprised of the identifier's FQDN and the HTTP token value like this.
+
+```
+http://<FQDN>/.well-known/acme-challenge/<TOKEN>
+```
+
+The response body is a "key authorization" value which is comprised of the token value and the account's public key thumbprint. The `Get-KeyAuthorization` function can be used to generate this value. So putting everything together, you might do something like this to build your publishing details.
+
+```powershell
+$toPublish = $auths | Select @{L='Url';E={"http://$($_.fqdn)/.well-known/acme-challenge/$($_.HTTP01Token)"}}, `
+                             @{L='Body';E={Get-KeyAuthorization $_.HTTP01Token (Get-PAAccount)}}
+```
+
+Now it's up to you to actually make those publishing details available on your web server. From the Internet, you should be able to go to those URLs and receive a response with those body strings. Once you can do that, proceed to the next step.
+
+## Notify the ACME Server
+
+This step simply asks the ACME server to do its own check against the challenges you just published. Use the `Send-ChallengeAck` function like this.
+
+```powershell
+$auths.HTTP01Url | Send-ChallengeAck
+```
+
+The challenges are usually validated pretty quick. But there may be a delay if the ACME server is overloaded. You can poll the status of your authorizations by re-running `Get-PAOrder | Get-PAAuthorizations`. Eventually, the status for each one will either be "valid" or "invalid". Good output should look something like this.
+
+```
+fqdn              status Expires              DNS01Status HTTP01Status
+----              ------ -------              ----------- ------------
+site1.example.com valid  9/6/2018 12:39:36 AM pending     valid
+site2.example.com valid  9/6/2018 12:39:36 AM pending     valid
+```
+
+# Finishing Up
+
+Now that you have all of your identifiers authorized, your order status should now be "ready" which you can check with `Get-PAOrder -Refresh`. It should look something like this.
+
+```
+MainDomain        status KeyLength SANs              OCSPMustStaple CertExpires
+----------        ------ --------- ----              -------------- -----------
+site1.example.com ready  2048      site2.example.com False
+```
+
+The easiest thing to do now is actually to use `New-PACertificate`. It's smart enough to pick up your in-progress order and finish it up for you. All you should need to specify are the same names you used originally with `New-PAOrder`
+
+```powershell
+New-PACertificate $auths.fqdn
+```
+
+Use `Get-PACertificate | fl` to get a full list of cert properties including the filesystem paths where the files are stored.
+
+## Debugging Challenge Failures
+
+If for some reason one or more of your challenge validations failed, you can retrieve the error details from the ACME server like this.
+
+```powershell
+(Get-PAOrder | Get-PAAuthorizations).challenges.error | fl
+```
+
+
