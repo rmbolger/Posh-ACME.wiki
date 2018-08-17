@@ -69,7 +69,7 @@ $auths = Get-PAOrder | Get-PAAuthorizations
 $auths
 ```
 
-This should give an output that looks something like this. The first status column is the overall status of the authorization. The last two columns are the status of the `dns-01` and `http-01` challenges. Normally the challenge specific details are buried a bit deeper in the challenges property, but Posh-ACME tries to help by pulling out the important bits into properties on root object.
+This should give an output that looks something like this. The first status column is the overall status of the authorization. The last two columns are the status of the `dns-01` and `http-01` challenges. Normally the challenge specific details are buried a bit deeper in the challenges property, but Posh-ACME tries to help by pulling out the important bits into properties on the root object.
 
 ```
 fqdn              status  Expires              DNS01Status HTTP01Status
