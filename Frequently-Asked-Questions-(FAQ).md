@@ -6,6 +6,10 @@ Yes as of 2.2.0!...with a few caveats. The `-Install` parameter in `New-PACertif
 
 There are a number of ways I could probably work around the securestring issue on non-Windows. But it would be a lot more work and I'm hoping the PowerShell team will just fix it so I don't have to. Windows also continues to be the primary target for this module because there are a *ton* of great non-Windows ACME clients out there already. [acme.sh](https://github.com/Neilpang/acme.sh) is one of my favorites and was a big influence in how I designed this module.
 
+## Azure Automation or my environment only supports .NET 4.6
+
+I'm currently maintaining a custom Posh-ACME build (primarily for Azure Automation customers) that reduces the .NET requirement down to .NET 4.6.1. It's also distributed via the PowerShell Gallery under the name, [Posh-ACME.net46](https://www.powershellgallery.com/packages/Posh-ACME.net46/2.8.0). The limitations in that version are that it won't run on PowerShell Core and you can't use ECC-based keys. But everything else should work the same. It will be maintained for at least as long as it takes Azure to upgrade their supported .NET Framework to .NET 4.7.1+.
+
 ## The underlying connection was closed: Cloud not establish trust relationship for the SSL/TLS secure channel.
 
 This shouldn't ever happen when using a publicly trusted certificate authority such as Let's Encrypt. If it does, an attacker or malware might be trying to [MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) your connection.
