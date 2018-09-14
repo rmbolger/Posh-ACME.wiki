@@ -10,4 +10,6 @@ Welcome to the Posh-ACME wiki!
 
 [[(Advanced) Manual HTTP Challenge Validation]]
 
+[DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/README.md)
+
 [[Development Notes]]
