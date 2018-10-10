@@ -87,8 +87,8 @@ expires      : 2018-08-13T16:52:23Z
 challenges   : {@{type=dns-01; status=pending; url=https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH_ID>/<DNS_CHAL_ID>; token=<DNS_TOKEN>},
                @{type=http-01; status=pending; url=https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH_ID>/<HTTP_CHAL_ID>; token=<HTTP_TOKEN>},
                @{type=tls-alpn-01; status=pending; url=https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH_ID>/<ALPN_CHAL_ID>; token=<ALPN_TOKEN>}}
-DNSId        : site1.mrn.dvolve.net
-fqdn         : site1.mrn.dvolve.net
+DNSId        : site1.example.com
+fqdn         : site1.example.com
 location     : https://acme-staging-v02.api.letsencrypt.org/acme/authz/<AUTH_ID>
 DNS01Status  : pending
 DNS01Url     : https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH_ID>/<DNS_CHAL_ID>
