@@ -1,5 +1,3 @@
-*Work In Progress*
-
 # (Advanced) Semi-Manual DNS Challenge Validation
 
 - [Intro](#intro)
@@ -107,7 +105,7 @@ The things we care about in this example are the `DNS01Url` and `DNS01Token` pro
 
 There are two things you need to satisfy a DNS challenge, the name of the TXT record and the value the ACME server expects to be in it. The name of the record will always be `_acme-challenge.` plus the identifier's FQDN. The exception is wildcard records which remove the `*.` portion of the FQDN before prepending the `_acme-challenge.` portion.
 
-The astute reader may have realized that in our example, this means the name of the TXT record is the same for both identifiers. `example.com` and `*.example.com` both translate to `_acme-challenge.example.com`. This tends to confuse people at first, but it's really no different than having multiple A records pointing to different IPs for a website.
+The astute reader may have realized that in our example, this means the name of the TXT record is the same for both identifiers, `example.com` and `*.example.com`. They both translate to `_acme-challenge.example.com`. This tends to confuse people at first, but it's really no different than having multiple A records pointing to different IPs for a website. The ACME validation server is smart enough to check all of the returned results and find the one it cares about.
 
 The value for each TXT record is a "key authorization" value which is comprised of the token value and the account's public key thumbprint. The `Get-KeyAuthorization` function can be used to generate this value. So putting everything together, you might do something like this to build your publishing details.
 
