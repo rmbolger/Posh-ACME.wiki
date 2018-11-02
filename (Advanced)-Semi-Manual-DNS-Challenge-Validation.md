@@ -125,7 +125,7 @@ ACME validation servers will follow CNAME records to validate challenges. It can
 This step simply asks the ACME server to do its own check against the challenges you just published. Use the `Send-ChallengeAck` function like this.
 
 ```powershell
-$auths.HTTP01Url | Send-ChallengeAck
+$auths.DNS01Url | Send-ChallengeAck
 ```
 
 The challenges are usually validated pretty quick. But there may be a delay if the ACME server is overloaded. You can poll the status of your authorizations by re-running `Get-PAOrder | Get-PAAuthorizations`. Eventually, the status for each one will either be "valid" or "invalid". Good output should look something like this.
