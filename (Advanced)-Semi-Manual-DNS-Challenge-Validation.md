@@ -144,7 +144,7 @@ Now that you have all of your identifiers authorized, your order status should n
 ```
 MainDomain     status KeyLength SANs        OCSPMustStaple CertExpires
 ----------     ------ --------- ----        -------------- -----------
-*..example.com ready  2048      example.com False
+*.example.com ready  2048      example.com False
 ```
 
 The easiest thing to do now is actually to use `New-PACertificate`. It's smart enough to pick up your in-progress order and finish it up for you. All you should need to specify are the same names you used originally with `New-PAOrder`
