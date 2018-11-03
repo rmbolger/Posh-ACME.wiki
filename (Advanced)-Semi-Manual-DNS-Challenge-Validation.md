@@ -107,11 +107,20 @@ There are two things you need to satisfy a DNS challenge, the name of the TXT re
 
 The astute reader may have realized that in our example, this means the name of the TXT record is the same for both identifiers, `example.com` and `*.example.com`. They both translate to `_acme-challenge.example.com`. This tends to confuse people at first, but it's really no different than having multiple A records pointing to different IPs for a website. The ACME validation server is smart enough to check all of the returned results and find the one it cares about.
 
-The value for each TXT record is a "key authorization" value which is comprised of the token value and the account's public key thumbprint. The `Get-KeyAuthorization` function can be used to generate this value. So putting everything together, you might do something like this to build your publishing details.
+The value for each TXT record is a "key authorization" value which is comprised of the token value and the account's public key thumbprint that is then hashed with SHA256 and encoded as [Base64Url](https://tools.ietf.org/html/rfc4648#section-5). The `Get-KeyAuthorization` function can be used generate the token+thumbprint portion, but currently you need to do the SHA256/Base64Url steps manually (this will change in a future release). So putting everything together, you might do something like this to build your publishing details.
 
 ```powershell
+function ConvertTo-TxtValue([string]$KeyAuthorization) {
+    $keyAuthBytes = [Text.Encoding]::UTF8.GetBytes($KeyAuthorization)
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    $keyAuthHash = $sha256.ComputeHash($keyAuthBytes)
+    $base64 = [Convert]::ToBase64String($keyAuthBytes)
+    $txtValue = ($base64.Split('=')[0]).Replace('+','-').Replace('/','_')
+    return $txtValue
+}
+
 $toPublish = $auths | Select @{L='TXTName'; E={"_acme-challenge.$($_.fqdn.Replace('*.',''))"}}, `
-                             @{L='TXTValue';E={Get-KeyAuthorization $_.DNS01Token}}
+                             @{L='TXTValue';E={ConvertTo-TxtValue (Get-KeyAuthorization $_.DNS01Token)}}
 ```
 
 Now it's up to you to publish those records on your DNS server. From the Internet, you should be able to go to run a DNS query for those TXT records and receive response values with those key authorization values. Depending on your DNS provider and replication topology, it may take anywhere from seconds to minutes for the records you create to be queryable from the Internet. Make sure you either know how long it's supposed to take and wait that long before proceeding, or query your external nameservers directly until they return the expected results.
