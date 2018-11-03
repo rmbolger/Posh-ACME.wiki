@@ -114,7 +114,7 @@ function ConvertTo-TxtValue([string]$KeyAuthorization) {
     $keyAuthBytes = [Text.Encoding]::UTF8.GetBytes($KeyAuthorization)
     $sha256 = [Security.Cryptography.SHA256]::Create()
     $keyAuthHash = $sha256.ComputeHash($keyAuthBytes)
-    $base64 = [Convert]::ToBase64String($keyAuthBytes)
+    $base64 = [Convert]::ToBase64String($keyAuthHash)
     $txtValue = ($base64.Split('=')[0]).Replace('+','-').Replace('/','_')
     return $txtValue
 }
