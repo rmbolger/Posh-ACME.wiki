@@ -142,8 +142,8 @@ example.com   valid  11/10/2018 12:39:36 AM valid       pending
 Now that you have all of your identifiers authorized, your order status should now be "ready" which you can check with `Get-PAOrder -Refresh`. It should look something like this.
 
 ```
-MainDomain     status KeyLength SANs        OCSPMustStaple CertExpires
-----------     ------ --------- ----        -------------- -----------
+MainDomain    status KeyLength SANs        OCSPMustStaple CertExpires
+----------    ------ --------- ----        -------------- -----------
 *.example.com ready  2048      example.com False
 ```
 
