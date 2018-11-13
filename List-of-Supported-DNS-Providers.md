@@ -10,6 +10,7 @@ Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 AcmeDns | [acme-dns](https://github.com/joohoi/acme-dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/AcmeDns-Readme.md) | Yes
 Aliyun | [Aliyun (Alibaba Cloud)](https://www.alibabacloud.com/product/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Aliyun-Readme.md) | Yes
+AutoDNS | [AutoDNS](https://help.internetx.com/x/Qwfj) XML Gateway | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/AutoDNS-Readme.md) | Yes
 Azure | [Microsoft Azure DNS](https://azure.microsoft.com/en-us/services/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Azure-Readme.md) | Yes<sup>[3](#r53)</sup>
 BlueCat | [BlueCat Address Manager](https://www.bluecatnetworks.com/platform/management/bluecat-address-manager/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/BlueCat-Readme.md) | No
 Cloudflare | [Cloudflare DNS](https://www.cloudflare.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Cloudflare-Readme.md) | Yes
@@ -22,6 +23,7 @@ Dynu | [Dynu DNS](https://www.dynu.com) | [Usage Guide](https://github.com/rmbol
 Gandi | [Gandi LiveDNS](https://www.gandi.net) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Gandi-Readme.md) | Yes
 GCloud | [Google Cloud DNS](https://cloud.google.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GCloud-Readme.md) | Yes
 GoDaddy | [GoDaddy](https://www.godaddy.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GoDaddy-Readme.md) | Yes
+IBMSoftLayer | [IBM Cloud DNS](https://www.ibm.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/IBMSoftLayer-Readme.md) | Yes
 Infoblox | [Infoblox NIOS](https://www.infoblox.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Infoblox-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
 Linode | [Linode DNS](https://www.linode.com/?r=4dfd67cf6f1e384ce626f2943620186344bb2ccf) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Linode-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
 LuaDns | [LuaDns](https://www.luadns.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/LuaDns-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
@@ -39,8 +41,6 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-AutoDNS | [AutoDNS](https://help.internetx.com/x/Qwfj) XML Gateway | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/AutoDNS-Readme.md) | Yes
-IBMSoftLayer | [IBM Cloud DNS](https://www.ibm.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/IBMSoftLayer-Readme.md) | Yes
 
 
 ## Notes
