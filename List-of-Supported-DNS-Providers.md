@@ -2,11 +2,13 @@
 
 To request support for a particular DNS provider, please submit an [issue](https://github.com/rmbolger/Posh-ACME/issues). Pull requests for new plugins are also welcome and appreciated. See the [plugin development guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/README.md) for more info.
 
+If you are running Posh-ACME on PowerShell Core from a non-Windows OS, check the `PS Core Compatible` column to make sure the plugin is supported. Also check the usage guide for non-Windows specific instructions.
+
 *NOTE: Some of the provider links below are affiliate links which help reduce my out of pocket costs maintaining these plugins. I'd be most grateful if you use them when signing up for new service.*
 
 ## Released
 
-Plugin | Provider | Guide | Core Compatible
+Plugin | Provider | Guide | PS Core Compatible
 --- | --- | --- | ---
 AcmeDns | [acme-dns](https://github.com/joohoi/acme-dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/AcmeDns-Readme.md) | Yes
 Aliyun | [Aliyun (Alibaba Cloud)](https://www.alibabacloud.com/product/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Aliyun-Readme.md) | Yes
