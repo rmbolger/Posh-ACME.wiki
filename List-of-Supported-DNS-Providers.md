@@ -19,21 +19,21 @@ Cloudflare | [Cloudflare DNS](https://www.cloudflare.com/dns) | [Usage Guide](ht
 ClouDNS | [ClouDNS](https://www.cloudns.net/aff/id/224075/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/ClouDNS-Readme.md) | Yes
 DeSEC | [DeSEC DNS](https://desec.io/#!/en/product/dnshosting) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DeSEC-Readme.md) | Yes
 DMEasy | [DNS Made Easy](https://dnsmadeeasy.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DMEasy-Readme.md) | Yes
-DNSimple | [DNSimple DNS](https://dnsimple.com/r/c9b80a2f227e49) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSimple-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
+DNSimple | [DNSimple DNS](https://dnsimple.com/r/c9b80a2f227e49) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSimple-Readme.md) | Yes
 DOcean | [Digital Ocean](https://m.do.co/c/d515942ef761) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DOcean-Readme.md) | Yes
 Dynu | [Dynu DNS](https://www.dynu.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dynu-Readme.md) | Yes
 Gandi | [Gandi LiveDNS](https://www.gandi.net) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Gandi-Readme.md) | Yes
 GCloud | [Google Cloud DNS](https://cloud.google.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GCloud-Readme.md) | Yes
 GoDaddy | [GoDaddy](https://www.godaddy.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GoDaddy-Readme.md) | Yes
 IBMSoftLayer | [IBM Cloud DNS](https://www.ibm.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/IBMSoftLayer-Readme.md) | Yes
-Infoblox | [Infoblox NIOS](https://www.infoblox.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Infoblox-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
-Linode | [Linode DNS](https://www.linode.com/?r=4dfd67cf6f1e384ce626f2943620186344bb2ccf) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Linode-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
-LuaDns | [LuaDns](https://www.luadns.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/LuaDns-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
+Infoblox | [Infoblox NIOS](https://www.infoblox.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Infoblox-Readme.md) | Yes
+Linode | [Linode DNS](https://www.linode.com/?r=4dfd67cf6f1e384ce626f2943620186344bb2ccf) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Linode-Readme.md) | Yes
+LuaDns | [LuaDns](https://www.luadns.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/LuaDns-Readme.md) | Yes
 Manual | Manual Record Creation | | Yes
 Namecheap | [Namecheap FreeDNS](https://www.namecheap.com/domains/freedns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Namecheap-Readme.md) | Yes
-NS1 | [NS1 DNS](https://ns1.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NS1-Readme.md) | Windows Only<sup>[1](#nonwin)</sup>
+NS1 | [NS1 DNS](https://ns1.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NS1-Readme.md) | Yes
 Rackspace | [Rackspace Cloud DNS](https://www.rackspace.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Rackspace-Readme.md) | Yes
-Route53 | [AWS Route53](https://aws.amazon.com/route53/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Route53-Readme.md) | Yes<sup>[2](#r53)</sup>
+Route53 | [AWS Route53](https://aws.amazon.com/route53/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Route53-Readme.md) | Yes
 Windows | [Microsoft Windows DNS](https://www.microsoft.com/en-us/cloud-platform/windows-server) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Windows-Readme.md) | No
 Zonomi | [Zonomi DNS](https://zonomi.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Zonomi-Readme.md) | Yes
 
@@ -44,9 +44,3 @@ These plugins have been committed to the master branch and are pending inclusion
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 
-
-## Notes
-
- - <a name="nonwin">1</a>: Due to a [known issue](https://github.com/PowerShell/PowerShell/issues/1654) in PowerShell Core 6.0 for non-Windows OSes, this plugin currently only works properly on PowerShell Core for Windows.
-
- - <a name="r53">2</a>: Route53 only works on non-Windows OSes if you use the `R53ProfileName` method of specifying credentials rather than `R53AccessKey` and `R53SecretKey`.
