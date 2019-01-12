@@ -47,7 +47,8 @@ The only required parameter for a new order is the set of names you want include
 In this example, we're not going to create a wildcard cert because they [require using DNS challenge validation](https://community.letsencrypt.org/t/acme-v2-and-wildcard-certificate-support-is-live/55579) and we're going to be dealing with HTTP challenges.
 
 ```powershell
-New-PAOrder 'site1.example.com','site2.example.com'
+$domains = 'site1.example.com','site2.example.com'
+New-PAOrder $domains
 ```
 
 Assuming you didn't use names that were previously validated on this account, you should get output that looks something like this where the status is `pending`. If the status is `ready`, create an order with different names that haven't been previously validated.
@@ -144,10 +145,10 @@ MainDomain        status KeyLength SANs              OCSPMustStaple CertExpires
 site1.example.com ready  2048      site2.example.com False
 ```
 
-The easiest thing to do now is actually to use `New-PACertificate`. It's smart enough to pick up your in-progress order and finish it up for you. All you should need to specify are the same names you used originally with `New-PAOrder`
+The easiest thing to do now is actually to use `New-PACertificate` with the `$domains` variable that you created at the beginning. It's smart enough to pick up your in-progress order and finish it up for you.
 
 ```powershell
-New-PACertificate $auths.fqdn
+New-PACertificate $domains
 ```
 
 Use `Get-PACertificate | fl` to get a full list of cert properties including the filesystem paths where the files are stored.
