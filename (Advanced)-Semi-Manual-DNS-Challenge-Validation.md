@@ -48,7 +48,8 @@ The only required parameter for a new order is the set of names you want include
 In this example, we're going to create a typical wildcard cert which includes both the wildcard name and the standalone apex domain name.
 
 ```powershell
-New-PAOrder '*.example.com','example.com'
+$domains = '*.example.com','example.com'
+New-PAOrder $domains
 ```
 
 Assuming you didn't use names that were previously validated on this account, you should get output that looks something like this where the status is `pending`. If the status is `ready`, create an order with different names that haven't been previously validated.
@@ -156,10 +157,10 @@ MainDomain    status KeyLength SANs        OCSPMustStaple CertExpires
 *.example.com ready  2048      example.com False
 ```
 
-The easiest thing to do now is actually to use `New-PACertificate`. It's smart enough to pick up your in-progress order and finish it up for you. All you should need to specify are the same names you used originally with `New-PAOrder`
+The easiest thing to do now is actually to use `New-PACertificate`. It's smart enough to pick up your in-progress order and finish it up for you with the `$domains` variable you created at the beginning.
 
 ```powershell
-New-PACertificate $auths.fqdn
+New-PACertificate $domains
 ```
 
 Use `Get-PACertificate | fl` to get a full list of cert properties including the filesystem paths where the files are stored.
