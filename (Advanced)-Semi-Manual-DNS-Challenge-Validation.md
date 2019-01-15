@@ -10,6 +10,7 @@
 - [Notify the ACME Server](#notify-the-acme-server)
 - [Finishing Up](#finishing-up)
 - [Debugging Challenge Failures](#debugging-challenge-failures)
+- [Renewals](#renewals)
 
 ## Intro
 
@@ -164,3 +165,13 @@ If for some reason one or more of your challenge validations failed, you can ret
 (Get-PAOrder | Get-PAAuthorizations).challenges.error | fl
 ```
 
+## Renewals
+
+The concept of a renewal doesn't actually exist in the ACME protocol. What most clients call a renewal is just a new order with the same parameters as last time. So the only thing extra you need to deal with is knowing *when* to renew. When you successfully complete a certificate order, Posh-ACME will attach a `RenewAfter` property to the order object which you can use to calculate whether it's time to renew or not. The property is an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date/time string which can be parsed and checked with [`DateTimeOffset`](https://docs.microsoft.com/en-us/dotnet/api/system.datetimeoffset) like this.
+
+```powershell
+$renewAfter = [DateTimeOffset]::Parse((Get-PAOrder).RenewAfter)
+if ([DateTimeOffset]::Now -gt $renewAfter) {
+    # time to renew
+}
+```
