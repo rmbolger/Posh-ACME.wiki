@@ -12,6 +12,8 @@ Welcome to the Posh-ACME wiki!
 
 [[(Advanced) Semi Manual DNS Challenge Validation]]
 
+[[(Advanced) Using an Alternate Config Location]]
+
 [DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/README.md)
 
 [[Development Notes]]
