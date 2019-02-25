@@ -119,6 +119,8 @@ $toPublish = $auths | Select @{L='Url';E={"http://$($_.fqdn)/.well-known/acme-ch
 
 Now it's up to you to actually make those publishing details available on your web server. From the Internet, you should be able to go to those URLs and receive a response with those body strings. Once you can do that, proceed to the next step.
 
+**Note:** If you're using PowerShell functions to create the challenge files, make sure to specify ASCII/ANSI file encoding. Line endings shouldn't matter, but the encoding does in my testing. So if you're using `Out-File`, add `-Encoding ascii`.
+
 ## Notify the ACME Server
 
 This step simply asks the ACME server to do its own check against the challenges you just published. Use the `Send-ChallengeAck` function like this.
