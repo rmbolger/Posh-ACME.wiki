@@ -120,7 +120,7 @@ Now it's up to you to publish those records on your DNS server. From the Interne
 
 ## Using CNAMEs for Challenge Redirection
 
-ACME validation servers will follow CNAME records to validate challenges. It can be useful it your primary DNS server is either not programmatically accessible or the security posture of your organization doesn't allow an automated process such as an ACME client to have write access to the zone you need to create TXT records in. If you know this will be the case, you can create a permanent CNAME record for the `_acme-challenge.<FQDN>` name that points to another FQDN somewhere else. Then write your TXT record to that other target and as long as that zone is still Internet-facing, the validation will succeed.
+ACME validation servers will follow CNAME records to validate challenges. It can be useful if your primary DNS server is either not programmatically accessible or the security posture of your organization doesn't allow an automated process such as an ACME client to have write access to the zone you need to create TXT records in. If you know this will be the case, you can create a permanent CNAME record for the `_acme-challenge.<FQDN>` name that points to another FQDN somewhere else. Then write your TXT record to that other target and as long as that zone is still Internet-facing, the validation will succeed.
 
 ## Notify the ACME Server
 
