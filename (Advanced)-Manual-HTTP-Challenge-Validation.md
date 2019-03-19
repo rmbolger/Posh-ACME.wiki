@@ -13,7 +13,7 @@
 
 ## Intro
 
-The beauty of the ACME protocol is that it's an [open standard](https://tools.ietf.org/html/draft-ietf-acme-acme). And while Posh-ACME primarily targets users who want to avoid understanding all of the protocol complexity, it also exposes functions that allow you to do things a bit closer to the protocol level than just running `New-PACertificate` and `Submit-Renewal`. This can enable more advanced automation scenarios and allow you to support additional challenge types that the module doesn't directly support yet. This tutorial will focus on the latter and walk through how to generate a certificate using the `http-01` challenge.
+The beauty of the ACME protocol is that it's an [open standard](https://tools.ietf.org/html/rfc8555). And while Posh-ACME primarily targets users who want to avoid understanding all of the protocol complexity, it also exposes functions that allow you to do things a bit closer to the protocol level than just running `New-PACertificate` and `Submit-Renewal`. This can enable more advanced automation scenarios and allow you to support additional challenge types that the module doesn't directly support yet. This tutorial will focus on the latter and walk through how to generate a certificate using the `http-01` challenge.
 
 From a high level, the ACME conversation looks more or less like this:
 
