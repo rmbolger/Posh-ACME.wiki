@@ -2,9 +2,13 @@
 
 ## Does Posh-ACME work cross platform on PowerShell Core?
 
-Yes as of 2.2.0!...with a few caveats. The `-Install` parameter in `New-PACertificate` throws an error on non-Windows platforms because there's no certificate store equivalent to install to. There's a [known issue](https://github.com/PowerShell/PowerShell/issues/1654) in PowerShell Core on non-Windows OSes that breaks the ability to save `[securestring]` and `[pscredential]` parameters on DNS plugins which means those plugins only currently work on Windows until it's fixed. Core compatibility details can be found on the [[List of Supported DNS Providers]] wiki page.
+Yes as of 2.2.0!...with a few caveats. 
 
-There are a number of ways I could probably work around the securestring issue on non-Windows. But it would be a lot more work and I'm hoping the PowerShell team will just fix it so I don't have to. Windows also continues to be the primary target for this module because there are a *ton* of great non-Windows ACME clients out there already. [acme.sh](https://github.com/Neilpang/acme.sh) is one of my favorites and was a big influence in how I designed this module.
+The `-Install` parameter in `New-PACertificate` is not supported on non-Windows platforms and will throw an error if used because there's no certificate store equivalent to install to.
+
+On non-Windows OSes running PowerShell 6.0-6.1.3, there's a [known issue](https://github.com/PowerShell/PowerShell/issues/1654) that breaks the ability to save `[securestring]` and `[pscredential]` parameters on DNS plugins. Most plugins have "Insecure" alternative parameter sets that can be used. See the plugin's guide for details (links on the [[List of Supported DNS Providers]] wiki page).
+
+PowerShell 6.2 [fixes](https://github.com/PowerShell/PowerShell/pull/9199) the bug and allows you to use the secure parameter sets. However when serialized to disk, the values are only obfuscated rather than encrypted.
 
 ## Azure Automation or my environment only supports .NET 4.6
 
@@ -24,7 +28,7 @@ This can happen if you try to copy the Posh-ACME profile folder to a different W
 
 ## Unable to load DLL 'CRYPT32.dll'
 
-This error is currently generated in PowerShell Core 6.0.x on non-Windows OSes due to [this PowerShell issue](https://github.com/PowerShell/PowerShell/issues/1654). It should only affect a subset of the DNS plugins. Check the [[List of Supported DNS Providers]] for more info on Core compatibility.
+This error is currently generated in PowerShell Core 6.0-6.1.3 on non-Windows OSes due to [this PowerShell issue](https://github.com/PowerShell/PowerShell/issues/1654). Upgrade to PowerShell Core 6.2 or use the plugin's "Insecure" parameter sets. Details can be found in the usage guides linked from the [[List of Supported DNS Providers]] wiki page.
 
 ## Access is denied
 
