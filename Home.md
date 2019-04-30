@@ -6,6 +6,8 @@ Welcome to the Posh-ACME wiki!
 
 [[List of Supported DNS Providers]]
 
+[[Guides and Articles Around the Web]]
+
 [[Troubleshooting DNS Challenge Validation]]
 
 [[(Advanced) Manual HTTP Challenge Validation]]
