@@ -2,3 +2,11 @@
 
 [Connect to a Windows server with RD Gateway using a Let's Encrypt certificate](https://dev.classmethod.jp/cloud/aws/how-to-setup-rdgateway-posh-acme/)
 
+[Certificates in the time of Let's Encrypt](https://rakhesh.com/windows/certificates-in-the-time-of-lets-encrypt/)
+
+[Let’s Encrypt, IIS Central Cert Store and Powershell](http://stevenmaglio.blogspot.com/2019/02/lets-encrypt-iis-central-cert-store-and.html)
+
+[Generate LetsEncrypt signed certificates and upload to Azure Key Vault](https://marketplace.visualstudio.com/items?itemName=cboroson.cboroson-VSTS-LetsEncrypt)
+
+[Automating certificate management with Azure and Let’s Encrypt](https://medium.com/@brentrobinson5/automating-certificate-management-with-azure-and-lets-encrypt-fee6729e2b78)
+
