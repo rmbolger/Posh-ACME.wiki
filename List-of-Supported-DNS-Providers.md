@@ -32,6 +32,7 @@ LuaDns | [LuaDns](https://www.luadns.com) | [Usage Guide](https://github.com/rmb
 Manual | Manual Record Creation | | Yes
 Namecheap | [Namecheap FreeDNS](https://www.namecheap.com/domains/freedns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Namecheap-Readme.md) | Yes
 NS1 | [NS1 DNS](https://ns1.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NS1-Readme.md) | Yes
+OVH | [OVH.com](https://www.ovh.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/OVH-Readme.md) | Yes
 Rackspace | [Rackspace Cloud DNS](https://www.rackspace.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Rackspace-Readme.md) | Yes
 Route53 | [AWS Route53](https://aws.amazon.com/route53/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Route53-Readme.md) | Yes
 Windows | [Microsoft Windows DNS](https://www.microsoft.com/en-us/cloud-platform/windows-server) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Windows-Readme.md) | No
@@ -44,5 +45,4 @@ These plugins have been committed to the master branch and are pending inclusion
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 NameCom | [Name.com](https://www.name.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NameCom-Readme.md) | Yes
-OVH | [OVH.com](https://www.ovh.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/OVH-Readme.md) | Yes
 
