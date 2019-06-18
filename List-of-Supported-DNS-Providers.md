@@ -45,4 +45,5 @@ These plugins have been committed to the master branch and are pending inclusion
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 NameCom | [Name.com](https://www.name.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NameCom-Readme.md) | Yes
+SimpleDNSPlus | [Simple DNS Plus](https://simpledns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/SimpleDNSPlus-Readme.md) | Yes
 
