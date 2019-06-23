@@ -35,6 +35,7 @@ NS1 | [NS1 DNS](https://ns1.com) | [Usage Guide](https://github.com/rmbolger/Pos
 OVH | [OVH.com](https://www.ovh.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/OVH-Readme.md) | Yes
 Rackspace | [Rackspace Cloud DNS](https://www.rackspace.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Rackspace-Readme.md) | Yes
 Route53 | [AWS Route53](https://aws.amazon.com/route53/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Route53-Readme.md) | Yes
+SimpleDNSPlus | [Simple DNS Plus](https://simpledns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/SimpleDNSPlus-Readme.md) | Yes
 Windows | [Microsoft Windows DNS](https://www.microsoft.com/en-us/cloud-platform/windows-server) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Windows-Readme.md) | No
 Zonomi | [Zonomi DNS](https://zonomi.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Zonomi-Readme.md) | Yes
 
@@ -45,5 +46,4 @@ These plugins have been committed to the master branch and are pending inclusion
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 NameCom | [Name.com](https://www.name.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NameCom-Readme.md) | Yes
-SimpleDNSPlus | [Simple DNS Plus](https://simpledns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/SimpleDNSPlus-Readme.md) | Yes
 
