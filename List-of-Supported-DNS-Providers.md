@@ -45,6 +45,6 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-FreeDNS | [Free DNS](https://freedns.afraid.org) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/FreeDNS-Readme.md) | Yes
+FreeDNS | [Free DNS (afraid.org)](https://freedns.afraid.org) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/FreeDNS-Readme.md) | Yes
 NameCom | [Name.com](https://www.name.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NameCom-Readme.md) | Yes
 
