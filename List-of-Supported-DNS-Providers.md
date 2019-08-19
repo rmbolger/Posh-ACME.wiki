@@ -47,6 +47,7 @@ Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 Domeneshop | [Domeneshop DNS](https://domene.shop/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Domeneshop-Readme.md) | Yes
 Dreamhost | [Dreamhost DNS](https://www.dreamhost.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dreamhost-Readme.md) | Yes
+EasyDNS | [EasyDNS](https://easydns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/EasyDNS-Readme.md) | Yes
 FreeDNS | [Free DNS](https://freedns.afraid.org) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/FreeDNS-Readme.md) | Yes
 NameCom | [Name.com](https://www.name.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NameCom-Readme.md) | Yes
 
