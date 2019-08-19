@@ -33,3 +33,17 @@ This error is currently generated in PowerShell Core 6.0-6.1.3 on non-Windows OS
 ## Access is denied
 
 The most common reason this error shows up is that you used the `-Install` parameter with `New-PACertificate` and you're not running PowerShell as an elevated process (Run as Administrator). Both the original call to `New-PACertificate` and any subsequent calls to `Submit-Renewal` need to run elevated for the module to install the resulting certificate.
+
+## Refer to sub-problems for more information.
+
+This is generally part of a longer error message and most often shows up when you're trying to create a certificate with multiple names. It means that the error body has additional detail that can help identify what went wrong. You can access the sub-problem data from the Exception object like this.
+
+```powershell
+# If you haven't caught the error in a try/catch block, it should be in the first index in the error object
+$Error[0].Exception.Data.subproblems | Format-List
+
+# If you did catch the error, it will be in the $_ object
+catch {
+    $_.Exception.Data.subproblems | Format-List
+}
+```
