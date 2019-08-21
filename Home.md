@@ -10,6 +10,8 @@ Welcome to the Posh-ACME wiki!
 
 [[Troubleshooting DNS Challenge Validation]]
 
+[[How To Self Host HTTP Challenges]]
+
 [[(Advanced) Manual HTTP Challenge Validation]]
 
 [[(Advanced) Semi Manual DNS Challenge Validation]]
