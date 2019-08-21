@@ -4,6 +4,7 @@
 - [Windows Only Prerequisites](#windows-only-prerequisites)
 - [Additional Considerations](#additional-considerations)
 - [Basic Usage](#basic-usage)
+- [Renewals](#renewals)
 
 ## Intro
 
@@ -111,4 +112,17 @@ Once all your authorizations are valid, all that remains is to get the finalized
 
 ```powershell
 New-PACertificate example.com
+```
+
+Use `Get-PACertificate | fl` to get a full list of cert properties including the filesystem paths where the files are stored.
+
+## Renewals
+
+The concept of a renewal doesn't actually exist in the ACME protocol. What most clients call a renewal is just a new order with the same parameters as last time. So the only thing extra you need to deal with is knowing *when* to renew. When you successfully complete a certificate order, Posh-ACME will attach a `RenewAfter` property to the order object which you can use to calculate whether it's time to renew or not. The property is an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date/time string which can be parsed and checked with [`DateTimeOffset`](https://docs.microsoft.com/en-us/dotnet/api/system.datetimeoffset) like this.
+
+```powershell
+$renewAfter = [DateTimeOffset]::Parse((Get-PAOrder).RenewAfter)
+if ([DateTimeOffset]::Now -gt $renewAfter) {
+    # time to renew
+}
 ```
