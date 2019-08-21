@@ -21,7 +21,11 @@ DeSEC | [DeSEC DNS](https://desec.io/#!/en/product/dnshosting) | [Usage Guide](h
 DMEasy | [DNS Made Easy](https://dnsmadeeasy.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DMEasy-Readme.md) | Yes
 DNSimple | [DNSimple DNS](https://dnsimple.com/r/c9b80a2f227e49) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSimple-Readme.md) | Yes
 DOcean | [Digital Ocean](https://m.do.co/c/d515942ef761) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DOcean-Readme.md) | Yes
+Domeneshop | [Domeneshop DNS](https://domene.shop/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Domeneshop-Readme.md) | Yes
+Dreamhost | [Dreamhost DNS](https://www.dreamhost.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dreamhost-Readme.md) | Yes
 Dynu | [Dynu DNS](https://www.dynu.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dynu-Readme.md) | Yes
+EasyDNS | [EasyDNS](https://easydns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/EasyDNS-Readme.md) | Yes
+FreeDNS | [Free DNS](https://freedns.afraid.org) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/FreeDNS-Readme.md) | Yes
 Gandi | [Gandi LiveDNS](https://www.gandi.net) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Gandi-Readme.md) | Yes
 GCloud | [Google Cloud DNS](https://cloud.google.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GCloud-Readme.md) | Yes
 GoDaddy | [GoDaddy](https://www.godaddy.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GoDaddy-Readme.md) | Yes
@@ -31,6 +35,7 @@ Linode | [Linode DNS](https://www.linode.com/?r=4dfd67cf6f1e384ce626f29436201863
 LuaDns | [LuaDns](https://www.luadns.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/LuaDns-Readme.md) | Yes
 Manual | Manual Record Creation | | Yes
 Namecheap | [Namecheap FreeDNS](https://www.namecheap.com/domains/freedns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Namecheap-Readme.md) | Yes
+NameCom | [Name.com](https://www.name.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NameCom-Readme.md) | Yes
 NS1 | [NS1 DNS](https://ns1.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NS1-Readme.md) | Yes
 OVH | [OVH.com](https://www.ovh.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/OVH-Readme.md) | Yes
 Rackspace | [Rackspace Cloud DNS](https://www.rackspace.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Rackspace-Readme.md) | Yes
@@ -45,9 +50,4 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-Domeneshop | [Domeneshop DNS](https://domene.shop/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Domeneshop-Readme.md) | Yes
-Dreamhost | [Dreamhost DNS](https://www.dreamhost.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dreamhost-Readme.md) | Yes
-EasyDNS | [EasyDNS](https://easydns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/EasyDNS-Readme.md) | Yes
-FreeDNS | [Free DNS](https://freedns.afraid.org) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/FreeDNS-Readme.md) | Yes
-NameCom | [Name.com](https://www.name.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/NameCom-Readme.md) | Yes
 
