@@ -17,3 +17,38 @@ P.S. Totally not trying to rag on BouncyCastle here. I can't imaging trying to m
 ## instdev.ps1 script throws Copy-Item error
 
 It's a known PowerShell limitation that once a DLL has been loaded into the session's AppDomain, there's no way to unload it. So if you're working on the module and using the instdev.ps1 script to synchronize changes and reload, you'll get an error because it can't overwrite the in-use BouncyCastle DLL. This should be fine to ignore because they BouncyCastle library shouldn't be changing very often. The other option is to close the existing PowerShell session and start a new one.
+
+## PFX compatibility and CSP stuff
+
+The PFX files currently being generated via BouncyCastle are pretty simple. They don't have any Microsoft specific attributes such as a CSP name or some of the other bag attributes you might see on a cert exported from the Windows Certificates snap-in. It may be necessary to add these (optionally?) in order to make the files usable with things like IAS PEAP, LDAPS, and maybe Exchange ([reference](https://www.cs.bham.ac.uk/~smp/resources/peap/)).
+
+I briefly played around with adding these in `Export-CertPfx.ps1`, but I couldn't figure out how to get BouncyCastle to add the "Microsoft Local Key set" attribute properly. I'm leaving the partial code here to potentially pick up later.
+
+```powershell
+    # Create an AsymmetricKeyEntry from the private key so we can inject Microsoft specific
+    # bag attributes that will be written to the PFX when it's exported so it imports more
+    # easily on Windows.
+    $bagAttrs = @{}
+    # Add the appropriate CSP
+    if ($key.Private -is [Org.BouncyCastle.Crypto.Parameters.ECPrivateKeyParameters]) {
+        Write-Debug "Injecting Microsoft CSP Name: Microsoft Software Key Storage Provider"
+        $bagAttrs.'1.3.6.1.4.1.311.17.1' = [Org.BouncyCastle.Asn1.DerBMPString]::new('Microsoft Software Key Storage Provider')
+    } else {
+        Write-Debug "Injecting Microsoft CSP Name: Microsoft Enhanced Cryptographic Provider v1.0"
+        $bagAttrs.'1.3.6.1.4.1.311.17.1' = [Org.BouncyCastle.Asn1.DerBMPString]::new('Microsoft Enhanced Cryptographic Provider v1.0')
+        #$bagAttrs.'1.3.6.1.4.1.311.17.2' = [Org.BouncyCastle.Asn1.DerOctetString]::new('')
+        #$bagAttrs.'1.3.6.1.4.1.311.17.2' = [Org.BouncyCastle.Asn1.DerOctetString]::new(0)
+        #$bagAttrs.'1.3.6.1.4.1.311.17.2' = [Org.BouncyCastle.Asn1.Asn1Object]::FromByteArray([byte[]]@(4,1,0x82))
+        #$bagAttrs.'1.3.6.1.4.1.311.17.2' = [Org.BouncyCastle.Asn1.Asn1EncodableVector]::new()
+    }
+    $keyEntry = [Org.BouncyCastle.Pkcs.AsymmetricKeyEntry]::new($key.Private, $bagAttrs)
+```
+
+The raw hex in a "good" file has the following sequence `30 0D 06 09 2B 06 01 04 01 82 37 11 02 31 00` which breaks down like this:
+
+ - `30` = Sequence 0x10 + Constructed 0x20
+ - `0D` = length 13
+ - `06 09 2B 06 01 04 01 82 37 11 02` = The '1.3.6.1.4.1.311.17.2' OID in hex
+ - `31` = Set 0x11 + Constructed 0x20
+ - `00` = length 0
+
