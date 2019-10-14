@@ -50,4 +50,5 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
+Unoeuro | [Unoeuro](https://www.unoeuro.com/en/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Unoeuro-Readme.md) | Yes
 
