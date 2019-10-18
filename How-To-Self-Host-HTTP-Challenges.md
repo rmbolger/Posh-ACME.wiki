@@ -24,7 +24,7 @@ Modern Windows versions will have a bunch of these even in a default install for
 netsh http add urlacl url=http://+:80/.well-known/acme-challenge/ sddl=D:(A;;GX;;;S-1-1-0)
 ```
 
-`Invoke-HttpChallengeListener` has a `-Port` parameter if you need to run the listener on an alternate port because something else is already running on port 80. Just make sure your reservation also uses the alternate port.
+`Invoke-HttpChallengeListener` has a `-Port` parameter if you need to run the listener on an alternate port because something else is already running on port 80. Just make sure your reservation also uses the alternate port. Also keep in mind that the ACME validation server will always request challenges on port 80. So if you're using an alternate port, make sure there's an appropriate port forward if it's behind NAT or an HTTP redirect if another server is in front of it.
 
 The function also has the option to override the HttpListener prefixes entirely with the `-ListenerPrefixes` parameter. If you end up using it, make sure your reservation(s) match what you pass to that parameter.
 
