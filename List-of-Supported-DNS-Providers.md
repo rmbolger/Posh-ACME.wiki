@@ -41,7 +41,7 @@ OVH | [OVH.com](https://www.ovh.com) | [Usage Guide](https://github.com/rmbolger
 Rackspace | [Rackspace Cloud DNS](https://www.rackspace.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Rackspace-Readme.md) | Yes
 Route53 | [AWS Route53](https://aws.amazon.com/route53/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Route53-Readme.md) | Yes
 SimpleDNSPlus | [Simple DNS Plus](https://simpledns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/SimpleDNSPlus-Readme.md) | Yes
-Unoeuro | [Unoeuro](https://www.unoeuro.com/en/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Unoeuro-Readme.md) | Yes
+UnoEuro | [UnoEuro](https://www.unoeuro.com/en/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/UnoEuro-Readme.md) | Yes
 Windows | [Microsoft Windows DNS](https://www.microsoft.com/en-us/cloud-platform/windows-server) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Windows-Readme.md) | No
 Zonomi | [Zonomi DNS](https://zonomi.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Zonomi-Readme.md) | Yes
 
