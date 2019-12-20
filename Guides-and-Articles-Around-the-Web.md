@@ -12,3 +12,4 @@
 
 [Automating certificate management with Azure and Let’s Encrypt](https://medium.com/@brentrobinson5/automating-certificate-management-with-azure-and-lets-encrypt-fee6729e2b78)
 
+[How to use Azure Automation to issue Let's Encrypt certificates](https://www.csoonline.com/article/3400950/how-to-use-azure-automation-to-issue-lets-encrypt-certificates.html)
