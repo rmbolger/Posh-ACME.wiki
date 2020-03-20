@@ -55,7 +55,8 @@ Plugin | Provider | Guide | Core Compatible
 Akamai | [Akamai Edge DNS](https://www.akamai.com/uk/en/products/security/edge-dns.jsp) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Akamai-Readme.md) | Yes
 DNSPod | [DNSPod](https://www.dnspod.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSPod-Readme.md) | Yes
 Loopia | [LoopiaDNS](https://www.loopia.com/loopiadns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Loopia-Readme.md) | Yes
-PointDNS | [PointDNS](https://pointhq.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/PointDNS-Readme.md) | Yes
+PointDNS | [PointDNS](https://pointhq.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/PointDNS-Readme.md) | Yes
+Regru | [Reg.ru](https://reg.ru/) and [Reg.com](https://reg.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Regru-Readme.md) | Yes
 Selectel | [Selectel.ru](https://selectel.ru/en/services/additional/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Selectel-Readme.md) | Yes
-Yandex | [Yandex DNS](https://connect.yandex.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Yandex-Readme.md) | Yes
+Yandex | [Yandex DNS](https://connect.yandex.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Yandex-Readme.md) | Yes
 
