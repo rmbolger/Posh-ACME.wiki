@@ -109,7 +109,7 @@ There are two things you need to satisfy a DNS challenge, the name of the TXT re
 
 The astute reader may have realized that in our example, this means the name of the TXT record is the same for both identifiers, `example.com` and `*.example.com`. They both translate to `_acme-challenge.example.com`. This tends to confuse people at first, but it's really no different than having multiple A records pointing to different IPs for a website. The ACME validation server is smart enough to check all of the returned results and find the one it cares about.
 
-The value for each TXT record is a "key authorization" value which is comprised of the token value and the account's public key thumbprint that is then hashed with SHA256 and encoded as [Base64Url](https://tools.ietf.org/html/rfc4648#section-5). The `Get-KeyAuthorization` function can be used generate the token+thumbprint portion, but currently you need to do the SHA256/Base64Url steps manually (this will change in a future release). So putting everything together, you might do something like this to build your publishing details.
+The value for each TXT record is a "key authorization" value which is comprised of the token value and the account's public key thumbprint that is then hashed with SHA256 and encoded as [Base64Url](https://tools.ietf.org/html/rfc4648#section-5). The `Get-KeyAuthorization` function can be used generate the token+thumbprint portion. So putting everything together, you might do something like this to build your publishing details.
 
 ```powershell
 $toPublish = $auths | Select @{L='TXTName'; E={"_acme-challenge.$($_.fqdn.Replace('*.',''))"}}, `
@@ -120,7 +120,7 @@ Now it's up to you to publish those records on your DNS server. From the Interne
 
 ## Using CNAMEs for Challenge Redirection
 
-ACME validation servers will follow CNAME records to validate challenges. It can be useful if your primary DNS server is either not programmatically accessible or the security posture of your organization doesn't allow an automated process such as an ACME client to have write access to the zone you need to create TXT records in. If you know this will be the case, you can create a permanent CNAME record for the `_acme-challenge.<FQDN>` name that points to another FQDN somewhere else. Then write your TXT record to that other target and as long as that zone is still Internet-facing, the validation will succeed.
+ACME validation servers will follow CNAME records to validate challenges. It can be useful if your primary DNS server has no API or the security posture of your organization doesn't allow an automated process such as an ACME client to have write access to the zone you need to create TXT records in. If you know this will be the case, you can create a permanent CNAME record for the `_acme-challenge.<FQDN>` name that points to another FQDN somewhere else. Then write your TXT record to that other target and as long as that zone is still Internet-facing, the validation will succeed.
 
 ## Notify the ACME Server
 
