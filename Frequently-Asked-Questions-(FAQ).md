@@ -1,5 +1,19 @@
 # Frequently Asked Questions (FAQ)
 
+## Where is my config? Where is my cert?
+
+Unless you have [[changed the default|(Advanced) Using an Alternate Config Location]],  all Posh-ACME config is in your user profile depending on the OS:
+
+- Windows: `%LOCALAPPDATA%\Posh-ACME`
+- Linux: `$HOME/.config/Posh-ACME`
+- MacOS: `$HOME/Library/Preferences/Posh-ACME`
+
+The full paths to all cert files for the current order is in the detailed output of `Get-PACertificate`.
+
+```powershell
+Get-PACertificate | fl
+```
+
 ## Does Posh-ACME work cross platform on PowerShell Core?
 
 Yes as of 2.2.0!...with a few caveats. 
