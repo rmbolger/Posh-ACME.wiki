@@ -61,3 +61,4 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
+DomainOffensive | [Domain Offensive](https://do.de) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DomainOffensive-Readme.md) | Yes
