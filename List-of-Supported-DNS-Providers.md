@@ -31,6 +31,7 @@ FreeDNS | [Free DNS](https://freedns.afraid.org) | [Usage Guide](https://github.
 Gandi | [Gandi LiveDNS](https://www.gandi.net) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Gandi-Readme.md) | Yes
 GCloud | [Google Cloud DNS](https://cloud.google.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GCloud-Readme.md) | Yes
 GoDaddy | [GoDaddy](https://www.godaddy.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/GoDaddy-Readme.md) | Yes
+Hetzner | [Hetzner](https://hetzner.de/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Hetzner-Readme.md) | Yes
 HurricaneElectric | [Hurricane Electric DNS](https://dns.he.net/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/HurricaneElectric-Readme.md) | Yes
 IBMSoftLayer | [IBM Cloud DNS](https://www.ibm.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/IBMSoftLayer-Readme.md) | Yes
 Infoblox | [Infoblox NIOS](https://www.infoblox.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Infoblox-Readme.md) | Yes
@@ -60,4 +61,3 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-Hetzner | [Hetzner](https://hetzner.de/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Hetzner-Readme.md) | Yes
