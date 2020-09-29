@@ -23,6 +23,7 @@ DMEasy | [DNS Made Easy](https://dnsmadeeasy.com/) | [Usage Guide](https://githu
 DNSimple | [DNSimple DNS](https://dnsimple.com/r/c9b80a2f227e49) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSimple-Readme.md) | Yes
 DNSPod | [DNSPod](https://www.dnspod.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DNSPod-Readme.md) | Yes
 DOcean | [Digital Ocean](https://m.do.co/c/d515942ef761) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DOcean-Readme.md) | Yes
+DomainOffensive | [Domain Offensive](https://do.de) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DomainOffensive-Readme.md) | Yes
 Domeneshop | [Domeneshop DNS](https://domene.shop/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Domeneshop-Readme.md) | Yes
 Dreamhost | [Dreamhost DNS](https://www.dreamhost.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dreamhost-Readme.md) | Yes
 Dynu | [Dynu DNS](https://www.dynu.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dynu-Readme.md) | Yes
@@ -61,4 +62,3 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-DomainOffensive | [Domain Offensive](https://do.de) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DomainOffensive-Readme.md) | Yes
