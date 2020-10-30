@@ -1,6 +1,6 @@
 # (Advanced) Using an Alternate Config Location
 
-As of version 3.2.0, you can now configure Posh-ACME to use a different config location than the default path in the current user's profile folder. To do so, just set an environment variable called `POSHACME_HOME` prior to running `Import-Module` or calling your first function. This can be done directly in the PowerShell session or any other standard way of setting environment variables in your OS or config management system. If the module was already imported before setting the environment variable, can re-import with the `-Force` parameter to pick up the new location as follows:
+As of version 3.2.0, you can now configure Posh-ACME to use a different config location than the default path in the current user's profile folder. To do so, set an environment variable called `POSHACME_HOME` prior to running `Import-Module` or calling your first function. This can be done directly in the PowerShell session or any other standard way of setting environment variables in your OS or config management system. If the module was already imported before setting the environment variable, can re-import with the `-Force` parameter to pick up the new location as follows:
 
 ```powershell
 $env:POSHACME_HOME = 'C:\my\path'
@@ -19,6 +19,14 @@ While the default config location is fine for most standard use-cases, there are
 
 ## IMPORTANT: Encrypted Plugin Parameters
 
-On Windows OSes, most DNS plugins default to using "secure" versions of various plugin parameters like passwords and API tokens. These secure parameters are encrypted when saved such that only the current user on the current computer can decrypt them. But most plugins also have "insecure" versions of those parameters because the encryption doesn't currently work on non-Windows OSes. If you are using an alternate config location so that multiple users on the system can manage certificates, **you must use the insecure plugin parameter versions in order to allow different users to access the same account config**. See the plugin's readme for specific details on the insecure parameter versions.
+On Windows OSes, most DNS plugins default to using "secure" versions of various plugin parameters like passwords and API tokens. These secure parameters are encrypted when saved such that only the current user on the current computer can decrypt them. If you are using an alternate config location so that multiple users on the system can manage certificates, this can cause errors if a user tries to decrypt something that was encrypted by another user.
 
-Though not recommended, you could also share a config location with encrypted plugin parameters as long as each user creates their own ACME accounts. However if one user tried to use another user's account, errors would be thrown.
+In Posh-ACME 4.x, you have a few options to workaround this limitation.
+
+1. On each ACME account, use portable AES encryption instead of the OS native encryption with the `-UseAltPluginEncryption` switch on either `New-PAAccount` or `Set-PAAccount`.
+
+2. Don't use any plugin parameters that are `[SecureString]` or `[PSCredential]` types. Most plugins have "Insecure" versions of the normally secure arguments that are not encrypted on disk. See the plugin's readme for specific details on the insecure parameters.
+
+3. Have each user on the system create their own ACME account that only they will use. This will technically prevent the errors, but it's not recommended.
+
+In Posh-ACME 3.x and earlier, you must either use option 2 or 3.
