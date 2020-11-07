@@ -18,7 +18,7 @@
 
 [Tutorial](https://github.com/rmbolger/Posh-ACME/blob/4x/Tutorial.md)
 
-[DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/4x/Posh-ACME/DnsPlugins/README.md)
+[DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/4x/Posh-ACME/Plugins/README.md)
 
 # 3.x and Earlier Content
 
