@@ -26,6 +26,7 @@ DOcean | [Digital Ocean](https://m.do.co/c/d515942ef761) | [Usage Guide](https:/
 DomainOffensive | [Domain Offensive](https://do.de) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DomainOffensive-Readme.md) | Yes
 Domeneshop | [Domeneshop DNS](https://domene.shop/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Domeneshop-Readme.md) | Yes
 Dreamhost | [Dreamhost DNS](https://www.dreamhost.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dreamhost-Readme.md) | Yes
+DuckDNS | [Duck DNS](https://www.duckdns.org/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DuckDNS-Readme.md) | Yes
 Dynu | [Dynu DNS](https://www.dynu.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Dynu-Readme.md) | Yes
 EasyDNS | [EasyDNS](https://easydns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/EasyDNS-Readme.md) | Yes
 FreeDNS | [Free DNS](https://freedns.afraid.org) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/FreeDNS-Readme.md) | Yes
@@ -62,7 +63,6 @@ These plugins have been committed to the master branch and are pending inclusion
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-DuckDNS | [Duck DNS](https://www.duckdns.org/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/DuckDNS-Readme.md) | Yes
 
 ## Notes
 
