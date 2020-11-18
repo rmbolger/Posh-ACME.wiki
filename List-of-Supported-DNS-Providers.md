@@ -63,7 +63,7 @@ These plugins have been committed to the main repo and are pending inclusion in 
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-Simply | [Simply](https://www.simply.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Simply-Readme.md) | Yes
+Simply | [Simply](https://www.simply.com/) (formerly UnoEuro) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Simply-Readme.md) | Yes
 
 ## Notes
 
