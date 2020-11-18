@@ -58,8 +58,9 @@ Yandex | [Yandex DNS](https://connect.yandex.com/) | [Usage Guide](https://githu
 Zonomi | [Zonomi DNS](https://zonomi.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Zonomi-Readme.md) | Yes
 
 ## In Development
+Simply | [Simply](https://www.simply.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Simply-Readme.md) | Yes
 
-These plugins have been committed to the master branch and are pending inclusion in an official release.
+These plugins have been committed to the main repo and are pending inclusion in an official release.
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
