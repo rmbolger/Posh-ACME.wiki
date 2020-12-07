@@ -113,7 +113,7 @@ The value for each TXT record is a "key authorization" value which is comprised 
 
 ```powershell
 $toPublish = $auths | Select @{L='TXTName'; E={"_acme-challenge.$($_.fqdn.Replace('*.',''))"}}, `
-                             @{L='TXTValue';E={Get-KeyAuthorization $_.DNS01Token -ForDNS)}}
+                             @{L='TXTValue';E={(Get-KeyAuthorization $_.DNS01Token -ForDNS)}}
 ```
 
 Now it's up to you to publish those records on your DNS server. From the Internet, you should be able to go to run a DNS query for those TXT records and receive response values with those key authorization values. Depending on your DNS provider and replication topology, it may take anywhere from seconds to minutes for the records you create to be queryable from the Internet. Make sure you either know how long it's supposed to take and wait that long before proceeding, or query your external nameservers directly until they return the expected results.
