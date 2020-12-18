@@ -6,6 +6,8 @@
 
 [[List of Supported DNS Providers]]
 
+[[List of Supported HTTP Plugins]]
+
 [4.x DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/4x/Posh-ACME/Plugins/README.md)
 
 [[Troubleshooting DNS Challenge Validation]]
