@@ -14,6 +14,8 @@
 
 [[(Advanced) Using an Alternate Config Location]]
 
+[[(Advanced) Custom Challenge Validation]]
+
 [[Guides and Articles Around the Web]]
 
 [[Development Notes]]
