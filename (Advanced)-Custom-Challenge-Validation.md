@@ -174,7 +174,7 @@ $auths[0].HTTP01Url | Send-ChallengeAck
 $auths[1].DNS01Url | Send-ChallengeAck
 ```
 
-The challenges are usually validated pretty quick. But there may be a delay if the ACME server is overloaded. You can poll the status of your authorizations by re-running `Get-PAOrder | Get-PAAuthorization`. Eventually, the status for each one will either be "valid" or "invalid". Good output should look something like this. Notice how the overall status for each challenge is `valid` while the individual challenge status is only valid for the specific challenge types we published.
+The challenges are usually validated quickly. But there may be a delay if the ACME server is overloaded. You can poll the status of your authorizations by re-running `Get-PAOrder | Get-PAAuthorization`. Eventually, the status for each one will either be "valid" or "invalid". Good output should look something like this. Notice how the overall status for each challenge is `valid` while the individual challenge status is only valid for the specific challenge types we published.
 
 ```
 fqdn          status  Expires               DNS01Status HTTP01Status
