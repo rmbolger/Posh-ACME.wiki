@@ -20,7 +20,7 @@ This shouldn't ever happen when using a publicly trusted certificate authority s
 
 However if you're doing development against a test ACME server like [Pebble](https://github.com/letsencrypt/pebble) or a private instance of [Boulder](https://github.com/letsencrypt/boulder), this is normal because the server is likely using a self-signed certificate. You can work around the problem by adding the `-SkipCertificateCheck` parameter to `Set-PAServer`.
 
-If the error seems to be originate from one of the plugins, submit an [issue](https://github.com/rmbolger/Posh-ACME/issues) and we can figure it out.
+If the error seems to originate from one of the plugins, submit an [issue](https://github.com/rmbolger/Posh-ACME/issues) and we can figure it out.
 
 ## Access is denied
 
