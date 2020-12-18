@@ -1,6 +1,6 @@
 # List of Supported HTTP Plugins
 
-To request support for a particular web server or provider, please submit an [issue](https://github.com/rmbolger/Posh-ACME/issues). Pull requests for new plugins are also welcome and appreciated. See the [plugin development guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/README.md) for more info.
+HTTP plugins were added in Posh-ACME 4.x. To request support for a particular web server or provider, please submit an [issue](https://github.com/rmbolger/Posh-ACME/issues). Pull requests for new plugins are also welcome and appreciated. See the [plugin development guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/README.md) for more info.
 
 ## Released
 
