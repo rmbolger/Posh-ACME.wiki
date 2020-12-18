@@ -7,6 +7,7 @@
 - [Authorizations and Challenges](#authorizations-and-challenges)
 - [Publishing an HTTP Challenge](#publishing-an-http-challenge)
 - [Publishing a DNS Challenge](#publishing-a-dns-challenge)
+- [Publishing a TLS-ALPN Challenge](#publishing-a-tls-alpn-challenge)
 - [Notify the ACME Server](#notify-the-acme-server)
 - [Finishing Up](#finishing-up)
 - [Debugging Challenge Failures](#debugging-challenge-failures)
@@ -107,23 +108,23 @@ HTTP01Url    : https://acme-staging-v02.api.letsencrypt.org/acme/challenge/<AUTH
 HTTP01Token  : <HTTP_TOKEN>
 ```
 
-For this identifier, the ACME server has offered all three challenge types: `http-01`, `dns-01`, and `tls-alpn-01`.
+For this identifier, the ACME server has offered all three challenge types: `http-01`, `dns-01`, and `tls-alpn-01`. In addition to the type, each challenge contains a `status`, `url` and `token` property. For HTTP and DNS challenges, these can also be read from the root authorization object using the `HTTP01xxx` and `DNS01xxx` properties. We'll go over how to use the tokens in the next couple sections about publishing challenges.
 
 
 ## Publishing an HTTP Challenge
 
 For an HTTP challenge, the ACME server must be able send an HTTP GET request to a particular URL **on port 80** and receive a [key authorization](https://tools.ietf.org/html/rfc8555#section-8.1) value which is based on the token value in the challenge and the public key thumbprint of your account key. You can build the URL using the following template:
 
-```
-$url = "http://$($auth[0].DNSId)/.well-known/acme-challenge/$($auth[0].HTTP01Token)"
+```powershell
+$url = 'http://{0}/.well-known/acme-challenge/{1}' -f $auths[0].DNSId,$auths[0].HTTP01Token
 ```
 
-> **_NOTE:_** Most ACME servers will follow HTTP 3xx redirect responses, but the initial request will always be non-TLS to port 80. So you cannot block port 80 on your web server if you want to use HTTP challenges.
+> **_NOTE:_** Most ACME servers will follow HTTP 3xx redirect responses, but the initial request will always be non-TLS to port 80. So you must not block port 80 on your web server if you want to use HTTP challenges.
 
 The key authorization can be generated using `Get-KeyAuthorization` like this.
 
 ```powershell
-$keyauth = Get-KeyAuthorization $auth[0].HTTP01Token
+$keyauth = Get-KeyAuthorization $auths[0].HTTP01Token
 ```
 
 Now it's up to you to setup your web server so it responds with the key authorization value when the URL is queried from the Internet. If it's only queryable from your internal LAN, the challenge validation will fail.
@@ -134,40 +135,52 @@ Now it's up to you to setup your web server so it responds with the key authoriz
 
 ## Publishing a DNS Challenge
 
-There are two things you need to satisfy a DNS challenge, the name of the TXT record and the value the ACME server expects to be in it. The name of the record will always be `_acme-challenge.` plus the identifier's FQDN. The exception is wildcard records which remove the `*.` portion of the FQDN before prepending the `_acme-challenge.` portion.
-
-The astute reader may have realized that in our example, this means the name of the TXT record is the same for both identifiers, `example.com` and `*.example.com`. They both translate to `_acme-challenge.example.com`. This tends to confuse people at first, but it's really no different than having multiple A records pointing to different IPs for a website. The ACME validation server is smart enough to check all of the returned results and find the one it cares about.
-
-The value for each TXT record is a "key authorization" value which is comprised of the token value and the account's public key thumbprint that is then hashed with SHA256 and encoded as [Base64Url](https://tools.ietf.org/html/rfc4648#section-5). The `Get-KeyAuthorization` function can be used generate the token+thumbprint portion. So putting everything together, you might do something like this to build your publishing details.
+For a DNS challenge, the ACME server must be able send an TXT record query for a particular record name and receive a key authorization value in the response which is similar to the value it wants for an HTTP challenge. You can build the record name using the following template:
 
 ```powershell
-$toPublish = $auths | Select @{L='TXTName'; E={"_acme-challenge.$($_.fqdn.Replace('*.',''))"}}, `
-                             @{L='TXTValue';E={(Get-KeyAuthorization $_.DNS01Token -ForDNS)}}
+$recName = '_acme-challenge.{0}' -f $auths[1].DNSId
 ```
 
-Now it's up to you to publish those records on your DNS server. From the Internet, you should be able to go to run a DNS query for those TXT records and receive response values with those key authorization values. Depending on your DNS provider and replication topology, it may take anywhere from seconds to minutes for the records you create to be queryable from the Internet. Make sure you either know how long it's supposed to take and wait that long before proceeding, or query your external nameservers directly until they return the expected results.
+The key authorization can be generated using `Get-KeyAuthorization` like this. Note the extra `-ForDNS` parameter compared to the HTTP challenge and the reference to `DNS01Token` instead of `HTTP01Token`. Each challenge type within an authorization has a unique token value.
 
-### Using CNAMEs for Challenge Redirection
+```powershell
+$keyauth = Get-KeyAuthorization $auths[1].DNS01Token -ForDNS
+```
 
-ACME validation servers will follow CNAME records to validate challenges. It can be useful if your primary DNS server has no API or the security posture of your organization doesn't allow an automated process such as an ACME client to have write access to the zone you need to create TXT records in. If you know this will be the case, you can create a permanent CNAME record for the `_acme-challenge.<FQDN>` name that points to another FQDN somewhere else. Then write your TXT record to that other target and as long as that zone is still Internet-facing, the validation will succeed.
+The astute reader may have realized that in our example, this means the name of the TXT record would be the same for both identifiers, `example.com` and `*.example.com`. They both translate to `_acme-challenge.example.com`. This tends to confuse people at first, but it's really no different than having multiple A records pointing to different IPs for a website. The ACME validation server is smart enough to check all of the returned results and find the one it cares about.
 
+Now it's up to you to publish the record on your DNS server that is queryable from the Internet. Depending on your DNS provider and its replication topology, it may take anywhere from seconds to minutes for the records you create to be queryable from the Internet. Make sure you either know how long it's supposed to take and wait that long before proceeding, or query your authoritative external nameservers directly until they return the expected results.
+
+> **_NOTE:_** In DNS providers that use [anycast](https://www.cloudflare.com/learning/dns/what-is-anycast-dns/) even if you successfully query the nameserver for your record from your location, it may still fail from other locations in the world due to propagation delays. Some providers have an API you can query to know when it is fully propagated. Others don't and you just have to wait longer.
+
+> **_NOTE:_** ACME validation servers will also follow CNAME records to validate challenges. This can be useful if your primary DNS server has no API or the security posture of your organization doesn't allow an automated process such as an ACME client to have write access to the zone you need to create TXT records within. If you know this will be the case, you can create a permanent CNAME record for the `_acme-challenge.<FQDN>` name that points to another FQDN somewhere else. Then write your TXT record to that other target and as long as that zone is still Internet-facing, the validation will succeed.
+
+
+## Publishing a TLS-ALPN Challenge
+
+At the time of this writing, I don't know enough about ALPN to authoritatively write a section on how to use it. But I know it's dependent on the web server software you're using. Here is [Let's Encrypt's documentation](https://letsencrypt.org/docs/challenge-types/#tls-alpn-01) on the subject.
 
 
 ## Notify the ACME Server
 
-This step simply asks the ACME server to do its own check against the challenges you just published. Use the `Send-ChallengeAck` function like this.
+Now that you've published all of your key validations for all of your challenges, you're ready to ask the ACME server to check them. The requires the `url` property from the challenge you published which for HTTP/DNS challenges can also be read from `HTTP01Url` or `DNS01Url` on the root authorization object. Use the `Send-ChallengeAck` function like this.
 
 ```powershell
+# if all of your challenges were published using the same challenge type such as HTTP
 $auths.HTTP01Url | Send-ChallengeAck
+
+# if you published challenges of different types, make sure to use the specific URLs associated with them
+$auths[0].HTTP01Url | Send-ChallengeAck
+$auths[1].DNS01Url | Send-ChallengeAck
 ```
 
-The challenges are usually validated pretty quick. But there may be a delay if the ACME server is overloaded. You can poll the status of your authorizations by re-running `Get-PAOrder | Get-PAAuthorization`. Eventually, the status for each one will either be "valid" or "invalid". Good output should look something like this.
+The challenges are usually validated pretty quick. But there may be a delay if the ACME server is overloaded. You can poll the status of your authorizations by re-running `Get-PAOrder | Get-PAAuthorization`. Eventually, the status for each one will either be "valid" or "invalid". Good output should look something like this. Notice how the overall status for each challenge is `valid` while the individual challenge status is only valid for the specific challenge types we published.
 
 ```
-fqdn              status Expires              DNS01Status HTTP01Status
-----              ------ -------              ----------- ------------
-site1.example.com valid  9/6/2018 12:39:36 AM pending     valid
-site2.example.com valid  9/6/2018 12:39:36 AM pending     valid
+fqdn          status  Expires               DNS01Status HTTP01Status
+----          ------  -------               ----------- ------------
+example.com   valid   12/24/2020 7:14:33 PM             valid
+*.example.com valid   12/24/2020 7:14:33 PM valid
 ```
 
 # Finishing Up
@@ -175,18 +188,33 @@ site2.example.com valid  9/6/2018 12:39:36 AM pending     valid
 Now that you have all of your identifiers authorized, your order status should now be "ready" which you can check with `Get-PAOrder -Refresh`. It should look something like this.
 
 ```
-MainDomain        status KeyLength SANs              OCSPMustStaple CertExpires
-----------        ------ --------- ----              -------------- -----------
-site1.example.com ready  2048      site2.example.com False
+MainDomain  status  KeyLength SANs            OCSPMustStaple CertExpires Plugin
+----------  ------  --------- ----            -------------- ----------- ------
+example.com ready   2048      {*.example.com} False                      {Manual}
 ```
 
-The easiest thing to do now is actually to use `New-PACertificate` with the `$domains` variable that you created at the beginning. It's smart enough to pick up your in-progress order and finish it up for you.
+The next step is "finalization" in which you send a the actual x509 certificate request (CSR) to the ACME server. Run the following:
 
-```powershell
-New-PACertificate $domains
+```
+Submit-OrderFinalize
 ```
 
-Use `Get-PACertificate | fl` to get a full list of cert properties including the filesystem paths where the files are stored.
+If you run `Get-PAOrder -Refresh` again, your order status should now be `valid` which means you're ready to download the final signed certificate. Run the following to let Posh-ACME take care of that and build the various combinations of PEM/PFX files.
+
+```
+Complete-PAOrder
+```
+
+This will also output the final certificate details that should look something like this.
+
+```
+Subject         NotAfter             KeyLength Thumbprint                               AllSANs
+-------         --------             --------- ----------                               -------
+CN=example.com  3/15/2021 4:37:37 PM 2048      XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX {example.com, *.example.com}
+```
+
+It is also the same output you get from `Get-PACertificate`. Run `Get-PACertificate | fl` to get a full list of cert properties including the filesystem paths where the files are stored.
+
 
 ## Debugging Challenge Failures
 
