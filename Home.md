@@ -2,11 +2,11 @@
 
 [[Frequently Asked Questions (FAQ)]]
 
-[4.x Tutorial](https://github.com/rmbolger/Posh-ACME/blob/4x/Tutorial.md)
-
 [[List of Supported DNS Providers]]
 
 [[List of Supported HTTP Plugins]]
+
+[4.x Tutorial](https://github.com/rmbolger/Posh-ACME/blob/4x/Tutorial.md)
 
 [4.x DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/4x/Posh-ACME/Plugins/README.md)
 
