@@ -11,6 +11,7 @@
 - [Notify the ACME Server](#notify-the-acme-server)
 - [Finishing Up](#finishing-up)
 - [Debugging Challenge Failures](#debugging-challenge-failures)
+- [Revoking Authorizations](#revoking-authorizations)
 - [Renewals](#renewals)
 
 ## Intro
@@ -223,6 +224,20 @@ If for some reason one or more of your challenge validations failed, you can ret
 ```powershell
 (Get-PAOrder | Get-PAAuthorization).challenges.error | fl
 ```
+
+## Revoking Authorizations
+
+Let's Encrypt and other ACME CAs will generally cache authorizations associated with an account for a period of time. Let's Encrypt caches them for around 30 days which means that if you request another cert in that timeframe with an identifier/name that you've already authorized, the authorization objects won't need to be re-validated. Their status will be immediately valid.
+
+This can be annoying if you're trying to test your challenge validation automation. However, you can revoke your existing authorizations for a given order like this:
+
+```powershell
+# NOTE: Without -Force, there will be a confirmation prompt for each name being revoked.
+Get-PAorder | Revoke-PAAuthorization -Force
+```
+
+This process **does not** revoke the *certificate*. It only revokes the *authorizations* so that you need to re-validate those names when you request a new certificate that contains them.
+
 
 ## Renewals
 
