@@ -24,7 +24,7 @@
 
 [[3.x FAQ]]
 
-[Tutorial](https://github.com/rmbolger/Posh-ACME/blob/master/Tutorial.md)
+[3.x Tutorial](https://github.com/rmbolger/Posh-ACME/blob/master/Tutorial.md)
 
 [[How To Self Host HTTP Challenges]]
 
@@ -32,4 +32,4 @@
 
 [[(Advanced) Semi Manual DNS Challenge Validation]]
 
-[DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/README.md)
+[3.x DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/README.md)
