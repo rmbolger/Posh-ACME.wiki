@@ -1,8 +1,12 @@
-# General Content
+# Current Content
 
 [[Frequently Asked Questions (FAQ)]]
 
+[4.x Tutorial](https://github.com/rmbolger/Posh-ACME/blob/4x/Tutorial.md)
+
 [[List of Supported DNS Providers]]
+
+[4.x DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/4x/Posh-ACME/Plugins/README.md)
 
 [[Troubleshooting DNS Challenge Validation]]
 
@@ -11,14 +15,6 @@
 [[Guides and Articles Around the Web]]
 
 [[Development Notes]]
-
-# 4.x Specific Content
-
-[[4.x FAQ]]
-
-[Tutorial](https://github.com/rmbolger/Posh-ACME/blob/4x/Tutorial.md)
-
-[DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/4x/Posh-ACME/Plugins/README.md)
 
 # 3.x and Earlier Content
 
