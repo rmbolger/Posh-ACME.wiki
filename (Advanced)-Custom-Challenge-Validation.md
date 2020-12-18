@@ -249,3 +249,5 @@ if ([DateTimeOffset]::Now -gt $renewAfter) {
     # time to renew
 }
 ```
+
+> **_NOTE:_** The RenewAfter value is just a suggestion based on the lifetime of the certificate. Technically, you can renew whenever you want. But if you renew the same certificate too often, you might run into rate limits with your CA.
