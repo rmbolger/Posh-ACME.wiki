@@ -52,6 +52,7 @@ RFC2136 | [RFC 2136](https://tools.ietf.org/html/rfc2136) | [Usage Guide](https:
 Route53 | [AWS Route53](https://aws.amazon.com/route53/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Route53-Readme.md) | Yes
 Selectel | [Selectel.ru](https://selectel.ru/en/services/additional/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Selectel-Readme.md) | Yes
 SimpleDNSPlus | [Simple DNS Plus](https://simpledns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/SimpleDNSPlus-Readme.md) | Yes
+Simply | [Simply](https://www.simply.com/) (formerly UnoEuro) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Simply-Readme.md) | Yes
 UnoEuro | [UnoEuro](https://www.unoeuro.com/en/) (Deprecated) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/UnoEuro-Readme.md) | Yes
 Windows | [Microsoft Windows DNS](https://www.microsoft.com/en-us/cloud-platform/windows-server) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Windows-Readme.md) | Windows-Only<sup>[1](#windows)</sup>
 Yandex | [Yandex DNS](https://connect.yandex.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Yandex-Readme.md) | Yes
@@ -63,7 +64,6 @@ These plugins have been committed to the main repo and are pending inclusion in 
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-Simply | [Simply](https://www.simply.com/) (formerly UnoEuro) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/master/Posh-ACME/DnsPlugins/Simply-Readme.md) | Yes
 
 ## Notes
 
