@@ -6,8 +6,8 @@ HTTP plugins were added in Posh-ACME 4.x. To request support for a particular we
 
 Plugin | Notes | Guide
 --- | --- | ---
-WebRoot | Copies challenge files to a location on the filesystem. | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/4x/Posh-ACME/Plugins/WebRoot-Readme.md)
-WebSelfHost | Runs a self-hosted web server to answer challenge requests | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/4x/Posh-ACME/Plugins/WebSelfHost-Readme.md)
+WebRoot | Copies challenge files to a location on the filesystem. | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/WebRoot-Readme.md)
+WebSelfHost | Runs a self-hosted web server to answer challenge requests | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/WebSelfHost-Readme.md)
 
 ## In Development
 
