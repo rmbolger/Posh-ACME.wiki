@@ -64,6 +64,7 @@ These plugins have been committed to the main repo and are pending inclusion in 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
 Infomaniak | [Infomaniak](https://www.infomaniak.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Infomaniak-Readme.md) | Yes
+Zilore| [Zilore](https://zilore.com/?r=1f752c82378516890a5200006eae8469) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Zilore-Readme.md) | Yes
 
 ## Notes
 
