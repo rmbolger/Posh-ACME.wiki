@@ -37,6 +37,7 @@ Hetzner | [Hetzner](https://hetzner.de/) | [Usage Guide](https://github.com/rmbo
 HurricaneElectric | [Hurricane Electric DNS](https://dns.he.net/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/HurricaneElectric-Readme.md) | Yes
 IBMSoftLayer | [IBM Cloud DNS](https://www.ibm.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/IBMSoftLayer-Readme.md) | Yes
 Infoblox | [Infoblox NIOS](https://www.infoblox.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Infoblox-Readme.md) | Yes
+Infomaniak | [Infomaniak](https://www.infomaniak.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Infomaniak-Readme.md) | Yes
 Linode | [Linode DNS](https://www.linode.com/?r=4dfd67cf6f1e384ce626f2943620186344bb2ccf) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Linode-Readme.md) | Yes
 Loopia | [LoopiaDNS](https://www.loopia.com/loopiadns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Loopia-Readme.md) | Yes
 LuaDns | [LuaDns](https://www.luadns.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/LuaDns-Readme.md) | Yes
@@ -55,6 +56,7 @@ SimpleDNSPlus | [Simple DNS Plus](https://simpledns.com/) | [Usage Guide](https:
 Simply | [Simply](https://www.simply.com/) (formerly UnoEuro) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Simply-Readme.md) | Yes
 Windows | [Microsoft Windows DNS](https://www.microsoft.com/en-us/cloud-platform/windows-server) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Windows-Readme.md) | Windows-Only<sup>[1](#windows)</sup>
 Yandex | [Yandex DNS](https://connect.yandex.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Yandex-Readme.md) | Yes
+Zilore| [Zilore](https://zilore.com/?r=1f752c82378516890a5200006eae8469) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Zilore-Readme.md) | Yes
 Zonomi | [Zonomi DNS](https://zonomi.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Zonomi-Readme.md) | Yes
 
 ## In Development
@@ -63,8 +65,6 @@ These plugins have been committed to the main repo and are pending inclusion in 
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-Infomaniak | [Infomaniak](https://www.infomaniak.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Infomaniak-Readme.md) | Yes
-Zilore| [Zilore](https://zilore.com/?r=1f752c82378516890a5200006eae8469) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Zilore-Readme.md) | Yes
 
 ## Notes
 
