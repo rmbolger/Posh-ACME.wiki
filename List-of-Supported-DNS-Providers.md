@@ -65,6 +65,9 @@ These plugins have been committed to the main repo and are pending inclusion in 
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
+All-Inkl | [All-Inkl](https://all-inkl.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/All-Inkl-Readme.md) | Yes
+Constellix | [Constellix](https://constellix.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Constellix-Readme.md) | Yes
+Easyname | [easyname.com](https://www.easyname.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Easyname-Readme.md) | Yes
 
 ## Notes
 
