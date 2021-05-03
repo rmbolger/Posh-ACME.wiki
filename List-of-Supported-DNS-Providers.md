@@ -13,11 +13,13 @@ Plugin | Provider | Guide | PS Core Compatible
 AcmeDns | [acme-dns](https://github.com/joohoi/acme-dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/AcmeDns-Readme.md) | Yes
 Akamai | [Akamai Edge DNS](https://www.akamai.com/uk/en/products/security/edge-dns.jsp) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Akamai-Readme.md) | Yes
 Aliyun | [Aliyun (Alibaba Cloud)](https://www.alibabacloud.com/product/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Aliyun-Readme.md) | Yes
+All-Inkl | [All-Inkl](https://all-inkl.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/All-Inkl-Readme.md) | Yes
 AutoDNS | [AutoDNS](https://help.internetx.com/x/Qwfj) XML Gateway | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/AutoDNS-Readme.md) | Yes
 Azure | [Microsoft Azure DNS](https://azure.microsoft.com/en-us/services/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Azure-Readme.md) | Yes
 BlueCat | [BlueCat Address Manager](https://www.bluecatnetworks.com/platform/management/bluecat-address-manager/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/BlueCat-Readme.md) | No
 Cloudflare | [Cloudflare DNS](https://www.cloudflare.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Cloudflare-Readme.md) | Yes
 ClouDNS | [ClouDNS](https://www.cloudns.net/aff/id/224075/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/ClouDNS-Readme.md) | Yes
+Constellix | [Constellix](https://constellix.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Constellix-Readme.md) | Yes
 DeSEC | [DeSEC DNS](https://desec.io/#!/en/product/dnshosting) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/DeSEC-Readme.md) | Yes
 DMEasy | [DNS Made Easy](https://dnsmadeeasy.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/DMEasy-Readme.md) | Yes
 DNSimple | [DNSimple DNS](https://dnsimple.com/r/c9b80a2f227e49) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/DNSimple-Readme.md) | Yes
@@ -29,6 +31,7 @@ Dreamhost | [Dreamhost DNS](https://www.dreamhost.com/) | [Usage Guide](https://
 DuckDNS | [Duck DNS](https://www.duckdns.org/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/DuckDNS-Readme.md) | Yes
 Dynu | [Dynu DNS](https://www.dynu.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Dynu-Readme.md) | Yes
 EasyDNS | [EasyDNS](https://easydns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/EasyDNS-Readme.md) | Yes
+Easyname | [easyname.com](https://www.easyname.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Easyname-Readme.md) | Yes
 FreeDNS | [Free DNS](https://freedns.afraid.org) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/FreeDNS-Readme.md) | Yes
 Gandi | [Gandi LiveDNS](https://www.gandi.net) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Gandi-Readme.md) | Yes
 GCloud | [Google Cloud DNS](https://cloud.google.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/GCloud-Readme.md) | Yes
@@ -65,9 +68,6 @@ These plugins have been committed to the main repo and are pending inclusion in 
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-All-Inkl | [All-Inkl](https://all-inkl.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/All-Inkl-Readme.md) | Yes
-Constellix | [Constellix](https://constellix.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Constellix-Readme.md) | Yes
-Easyname | [easyname.com](https://www.easyname.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Easyname-Readme.md) | Yes
 
 ## Notes
 
