@@ -68,6 +68,7 @@ These plugins have been committed to the main repo and are pending inclusion in 
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
+UKFast | [UKFast](https://ukfast.co.uk) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/UKFast-Readme.md) | Yes
 
 ## Notes
 
