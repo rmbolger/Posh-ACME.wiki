@@ -14,6 +14,7 @@ AcmeDns | [acme-dns](https://github.com/joohoi/acme-dns) | [Usage Guide](https:/
 Akamai | [Akamai Edge DNS](https://www.akamai.com/uk/en/products/security/edge-dns.jsp) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Akamai-Readme.md) | Yes
 Aliyun | [Aliyun (Alibaba Cloud)](https://www.alibabacloud.com/product/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Aliyun-Readme.md) | Yes
 All-Inkl | [All-Inkl](https://all-inkl.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/All-Inkl-Readme.md) | Yes
+Aurora | [PCExtreme](https://pcextreme.nl/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Aurora-Readme.md) | Yes
 AutoDNS | [AutoDNS](https://help.internetx.com/x/Qwfj) XML Gateway | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/AutoDNS-Readme.md) | Yes
 Azure | [Microsoft Azure DNS](https://azure.microsoft.com/en-us/services/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Azure-Readme.md) | Yes
 BlueCat | [BlueCat Address Manager](https://www.bluecatnetworks.com/platform/management/bluecat-address-manager/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/BlueCat-Readme.md) | No
@@ -57,6 +58,7 @@ Route53 | [AWS Route53](https://aws.amazon.com/route53/) | [Usage Guide](https:/
 Selectel | [Selectel.ru](https://selectel.ru/en/services/additional/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Selectel-Readme.md) | Yes
 SimpleDNSPlus | [Simple DNS Plus](https://simpledns.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/SimpleDNSPlus-Readme.md) | Yes
 Simply | [Simply](https://www.simply.com/) (formerly UnoEuro) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Simply-Readme.md) | Yes
+UKFast | [UKFast](https://ukfast.co.uk) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/UKFast-Readme.md) | Yes
 Windows | [Microsoft Windows DNS](https://www.microsoft.com/en-us/cloud-platform/windows-server) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Windows-Readme.md) | Windows-Only<sup>[1](#windows)</sup>
 Yandex | [Yandex DNS](https://connect.yandex.com/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Yandex-Readme.md) | Yes
 Zilore| [Zilore](https://zilore.com/?r=1f752c82378516890a5200006eae8469) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Zilore-Readme.md) | Yes
@@ -68,8 +70,6 @@ These plugins have been committed to the main repo and are pending inclusion in 
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-Aurora | [PCExtreme](https://pcextreme.nl/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Aurora-Readme.md) | Yes
-UKFast | [UKFast](https://ukfast.co.uk) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/UKFast-Readme.md) | Yes
 
 ## Notes
 
