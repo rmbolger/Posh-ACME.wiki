@@ -70,6 +70,8 @@ These plugins have been committed to the main repo and are pending inclusion in 
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
+Beget | [Beget.com](https://beget.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Beget-Readme.md) | Yes
+HostingDe | [Hosting.de](https://hosting.de) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/HostingDe-Readme.md) | Yes
 
 ## Notes
 
