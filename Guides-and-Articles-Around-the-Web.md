@@ -19,3 +19,5 @@
 [Securing VMware Horizon UAGs with Let’s Encrypt SSL certificates](https://virtualhobbit.com/2019/12/23/securing-vmware-horizon-uags-with-lets-encrypt-ssl-certificates/)
 
 [Automate Free SSL Certificate Replacement for vCenter 7](https://virtuallywired.io/2021/05/15/automate-free-ssl-certificate-replacement-for-vcenter-7/)
+
+[Automate SSL Certificates in Veeam Cloud Connect](https://vccbook.io/9.advanced/9.2-lets_encrypt.html)
