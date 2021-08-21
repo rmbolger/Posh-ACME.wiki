@@ -17,6 +17,7 @@ All-Inkl | [All-Inkl](https://all-inkl.com/) | [Usage Guide](https://github.com/
 Aurora | [PCExtreme](https://pcextreme.nl/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Aurora-Readme.md) | Yes
 AutoDNS | [AutoDNS](https://help.internetx.com/x/Qwfj) XML Gateway | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/AutoDNS-Readme.md) | Yes
 Azure | [Microsoft Azure DNS](https://azure.microsoft.com/en-us/services/dns/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Azure-Readme.md) | Yes
+Beget | [Beget.com](https://beget.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Beget-Readme.md) | Yes
 BlueCat | [BlueCat Address Manager](https://www.bluecatnetworks.com/platform/management/bluecat-address-manager/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/BlueCat-Readme.md) | No
 Cloudflare | [Cloudflare DNS](https://www.cloudflare.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Cloudflare-Readme.md) | Yes
 ClouDNS | [ClouDNS](https://www.cloudns.net/aff/id/224075/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/ClouDNS-Readme.md) | Yes
@@ -38,6 +39,7 @@ Gandi | [Gandi LiveDNS](https://www.gandi.net) | [Usage Guide](https://github.co
 GCloud | [Google Cloud DNS](https://cloud.google.com/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/GCloud-Readme.md) | Yes
 GoDaddy | [GoDaddy](https://www.godaddy.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/GoDaddy-Readme.md) | Yes
 Hetzner | [Hetzner](https://hetzner.de/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Hetzner-Readme.md) | Yes
+HostingDe | [Hosting.de](https://hosting.de) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/HostingDe-Readme.md) | Yes
 HurricaneElectric | [Hurricane Electric DNS](https://dns.he.net/) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/HurricaneElectric-Readme.md) | Yes
 IBMSoftLayer | [IBM Cloud DNS](https://www.ibm.com/cloud/dns) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/IBMSoftLayer-Readme.md) | Yes
 Infoblox | [Infoblox NIOS](https://www.infoblox.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Infoblox-Readme.md) | Yes
@@ -70,8 +72,6 @@ These plugins have been committed to the main repo and are pending inclusion in 
 
 Plugin | Provider | Guide | Core Compatible
 --- | --- | --- | ---
-Beget | [Beget.com](https://beget.com) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/Beget-Readme.md) | Yes
-HostingDe | [Hosting.de](https://hosting.de) | [Usage Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/HostingDe-Readme.md) | Yes
 
 ## Notes
 
