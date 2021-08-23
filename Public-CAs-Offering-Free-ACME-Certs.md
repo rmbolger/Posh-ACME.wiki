@@ -4,16 +4,17 @@ As more and more public certificate authorities hop on the [ACME][rfc00] bandwag
 
 ## ACME CA Info
 
-| Name                       | Free [DV][wk01] Cert Types            | Chain Info     | Rate Limits    | Directory Endpoint                                                                     | Notes                                                   |
-| ----                       | --------------------------            | ----------     | -----------    | ------------------                                                                     | -----                                                   |
-| [Let's&nbsp;Encrypt][le01] | SAN *(100 names)* and Wildcard        | [Chains][le06] | [Policy][le02] | https://acme-v02.api.letsencrypt.org/directory                                         | [Service Status][le09]<br />[Staging Environment][le03] |
-| [BuyPass][bp01]            | SAN *(5 names)*, **no Wildcard**      | [Roots][bp04]  | [Policy][bp02] | https://api.buypass.com/acme/directory                                                 | [Test Environment][bp03]                                |
-| [ZeroSSL][z01]             | SAN *(name limit?)* and Wildcard      | ??             | ??             | https://acme.zerossl.com/v2/DV90                                                       |                                                         |
-| [SSL.com][ss01]            | SAN *(1 name + www)*, **no Wildcard** | ??             | ??             | https://acme.ssl.com/sslcom-dv-rsa (RSA)<br />https://acme.ssl.com/sslcom-dv-ecc (ECC) |                                                         |
+| Name                       | Free [DV][wk01] Cert Types            | Chain Info     | Rate Limits    | Directory Endpoint                                                                     | Notes                                                    |
+| ----                       | --------------------------            | ----------     | -----------    | ------------------                                                                     | -----                                                    |
+| [Let's&nbsp;Encrypt][le01] | SAN *(100 names)* and Wildcard        | [Chains][le06] | [Policy][le02] | https://acme-v02.api.letsencrypt.org/directory                                         | [Service Status][le09]<br />[Staging Environment][le03]  |
+| [BuyPass][bp01]            | SAN *(5 names)*, **no Wildcard**      | [Roots][bp04]  | [Policy][bp02] | https://api.buypass.com/acme/directory                                                 | [Test Environment][bp03]                                 |
+| [ZeroSSL][z01]             | SAN *(name limit?)* and Wildcard      | ??             | ??             | https://acme.zerossl.com/v2/DV90                                                       |                                                          |
+| [SSL.com][ss01]            | SAN *(1 name + www)*, **no Wildcard** | ??             | ??             | https://acme.ssl.com/sslcom-dv-rsa (RSA)<br />https://acme.ssl.com/sslcom-dv-ecc (ECC) | See Warning below                                        |
 
 * *All listed CAs currently issue free certs with 90-day lifetimes.*
 * *Wildcard names (if supported) count towards Subject Alternative Name (SAN) limits.*
 * *"1 name + www" means one domain name plus its www name variant such as `example.com` and `www.example.com`*
+* **SSL.com Warning:** If your SSL.com account has funds available, you will be charged for and recieve a paid 1-year certificate instead of a free 90-day certificate. There is no known way to explicitly request only a free certificate.
 
 ## ACME Spec and Feature Support
 
@@ -24,7 +25,7 @@ Some of the features in the ACME protocol are optional. Others are mandatory, bu
 | [Let's&nbsp;Encrypt][le01] | n/a                                    | :heavy_check_mark:                        | :heavy_check_mark:                 | :heavy_check_mark:                 | :x: *([Planned][le07])*      | :x: *([Planned][le08])*              | :x:                        | :heavy_check_mark:                       | :heavy_check_mark:                        | :x:                                          |
 | [BuyPass][bp01]            | n/a                                    | :x:                                       | :heavy_check_mark:                 | :heavy_check_mark:                 | :x:                          | :x:                                  | :heavy_check_mark:         | :heavy_check_mark:                       | :warning:<br />*(Only using account key)* | :warning:<br />*(Client must request retry)* |
 | [ZeroSSL][z01]             | Required                               | :x:                                       | :x:                                | :heavy_check_mark:                 | :x:                          | :x:                                  | :x:                        | :heavy_check_mark:                       | :heavy_check_mark:                        | :heavy_check_mark:                           |
-| [SSL.com][ss01]            | Required                               | :question:                                | :x:                                | :x:                                | :x:                          | :x:                                  | :x:                        | :heavy_check_mark:                       | :question:                                | :question:                                   |
+| [SSL.com][ss01]            | Required                               | :x:                                       | :x:                                | :x:                                | :x:                          | :x:                                  | :x:                        | :heavy_check_mark:                       | :heavy_check_mark:                        | :warning:<br />*(Client must request retry)* |
 
 
 * :heavy_check_mark: = Feature supported
