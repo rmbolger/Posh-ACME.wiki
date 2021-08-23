@@ -4,17 +4,20 @@ As more and more public certificate authorities hop on the [ACME][rfc00] bandwag
 
 ## ACME CA Info
 
-| Name                       | Free [DV][wk01] Cert Types            | Chain Info     | Rate Limits    | Directory Endpoint                                                                     | Notes                                                    |
-| ----                       | --------------------------            | ----------     | -----------    | ------------------                                                                     | -----                                                    |
-| [Let's&nbsp;Encrypt][le01] | SAN *(100 names)* and Wildcard        | [Chains][le06] | [Policy][le02] | https://acme-v02.api.letsencrypt.org/directory                                         | [Service Status][le09]<br />[Staging Environment][le03]  |
-| [BuyPass][bp01]            | SAN *(5 names)*, **no Wildcard**      | [Roots][bp04]  | [Policy][bp02] | https://api.buypass.com/acme/directory                                                 | [Test Environment][bp03]                                 |
-| [ZeroSSL][z01]             | SAN *(name limit?)* and Wildcard      | ??             | ??             | https://acme.zerossl.com/v2/DV90                                                       |                                                          |
-| [SSL.com][ss01]            | SAN *(1 name + www)*, **no Wildcard** | ??             | ??             | https://acme.ssl.com/sslcom-dv-rsa (RSA)<br />https://acme.ssl.com/sslcom-dv-ecc (ECC) | See Warning below                                        |
+| Name                       | Free SAN Limit | Free Wildcards     | Chain Info                                                              | Rate Limits    | Directory Endpoint                         | Notes                                                    |
+| ----                       | -------------- | :------------:     | ----------                                                              | -----------    | ------------------                         | -----                                                    |
+| [Let's&nbsp;Encrypt][le01] | 100 names      | :heavy_check_mark: | [Chains][le06]                                                          | [Policy][le02] | [RSA + ECC][le10]                          | [Service Status][le09]<br />[Staging Environment][le03]  |
+| [BuyPass][bp01]            | 5 names        | :x:                | [Roots][bp04]                                                           | [Policy][bp02] | [RSA + ECC][bp05]                          | [Test Environment][bp03]                                 |
+| [ZeroSSL][z01]             | ??             | :heavy_check_mark: | RSA [Iss][z02]/[Root][z03]<br />ECC [Iss1][z04]/[Iss2][z05]/[Root][z06] | ??             | [RSA + ECC][z07]                           |                                                          |
+| [SSL.com][ss01]            | 1 name + www   | :x:                | RSA [Iss][ss02]/[Root][ss03]<br />ECC ??                                | ??             | [RSA][ss04]<br />[ECC][ss05] (Not Working) | See Warning below                                        |
 
-* *All listed CAs currently issue free certs with 90-day lifetimes.*
-* *Wildcard names (if supported) count towards Subject Alternative Name (SAN) limits.*
-* *"1 name + www" means one domain name plus its www name variant such as `example.com` and `www.example.com`*
-* **SSL.com Warning:** If your SSL.com account has funds available, you will be charged for and recieve a paid 1-year certificate instead of a free 90-day certificate. There is no known way to explicitly request only a free certificate.
+* All listed CAs currently issue free certs with 90-day lifetimes.
+* Wildcard names (if supported) count towards Subject Alternative Name (SAN) limits.
+* `1 name + www` means one domain name plus its www name variant such as `example.com` and `www.example.com`
+* Using Let's Encrypt's ECDSA chain currently requires your ACME account be [added to an allow-list](https://community.letsencrypt.org/t/ecdsa-availability-in-production-environment/150679).
+* ZeroSSL supports a custom REST API that some clients use instead of pure ACME.
+* **SSL.com Warning:** If your SSL.com account has funds available, you will be charged for a paid 1-year certificate instead of a free 90-day certificate. There is no known way to request only a free certificate.
+* SSL.com's ECC endpoint currently throws "badCSR" errors at the order finalization stage.
 
 ## ACME Spec and Feature Support
 
@@ -24,7 +27,7 @@ Some of the features in the ACME protocol are optional. Others are mandatory, bu
 | ----                       | :------------------------------------: | :---------------------------------------: | :--------------------------------: | :--------------------------------: | :--------------------------: | :----------------------------------: | :------------------------: | :--------------------------------------: | :---------------------------:             | :------------------------------:             |
 | [Let's&nbsp;Encrypt][le01] | n/a                                    | :heavy_check_mark:                        | :heavy_check_mark:                 | :heavy_check_mark:                 | :x: *([Planned][le07])*      | :x: *([Planned][le08])*              | :x:                        | :heavy_check_mark:                       | :heavy_check_mark:                        | :x:                                          |
 | [BuyPass][bp01]            | n/a                                    | :x:                                       | :heavy_check_mark:                 | :heavy_check_mark:                 | :x:                          | :x:                                  | :heavy_check_mark:         | :heavy_check_mark:                       | :warning:<br />*(Only using account key)* | :warning:<br />*(Client must request retry)* |
-| [ZeroSSL][z01]             | Required                               | :x:                                       | :x:                                | :heavy_check_mark:                 | :x:                          | :x:                                  | :x:                        | :heavy_check_mark:                       | :heavy_check_mark:                        | :heavy_check_mark:                           |
+| [ZeroSSL][z01]             | Required                               | :x:                                       | :x:                                | :heavy_check_mark:                 | :x:                          | :x:*                                 | :x:                        | :heavy_check_mark:                       | :heavy_check_mark:                        | :heavy_check_mark:                           |
 | [SSL.com][ss01]            | Required                               | :x:                                       | :x:                                | :x:                                | :x:                          | :x:                                  | :x:                        | :heavy_check_mark:                       | :heavy_check_mark:                        | :warning:<br />*(Client must request retry)* |
 
 
@@ -32,6 +35,9 @@ Some of the features in the ACME protocol are optional. Others are mandatory, bu
 * :x: = Feature unsupported
 * :warning: = Feature partially supported.
 * :question: = Support unknown or untested
+* SSL.com's throws "Missing Token Exception" errors when making calls against Account endpoints which is why those features are labeled Unsupported.
+* ZeroSSL does support IP address based certificates, but not via the ACME protocol.
+
 
 [wk01]: https://en.wikipedia.org/wiki/Domain-validated_certificate
 [le01]: https://letsencrypt.org/
@@ -43,6 +49,7 @@ Some of the features in the ACME protocol are optional. Others are mandatory, bu
 [le07]: https://github.com/letsencrypt/boulder/issues/3335
 [le08]: https://github.com/letsencrypt/boulder/issues/2706
 [le09]: https://letsencrypt.status.io/
+[le10]: https://acme-v02.api.letsencrypt.org/directory
 [rfc00]: https://datatracker.ietf.org/doc/html/rfc8555
 [rfc01]: https://datatracker.ietf.org/doc/html/rfc8555#section-7.3.4
 [rfc02]: https://datatracker.ietf.org/doc/html/rfc8555#section-7.3.5
@@ -57,5 +64,16 @@ Some of the features in the ACME protocol are optional. Others are mandatory, bu
 [bp02]: https://community.buypass.com/t/m2r5cj/rate-limits
 [bp03]: https://api.test4.buypass.no/acme/directory
 [bp04]: https://www.buypass.com/security/buypass-root-certificates
+[bp05]: https://api.buypass.com/acme/directory
 [z01]: https://zerossl.com/
+[z02]: https://crt.sh/?q=c81a8bd1f9cf6d84c525f378ca1d3f8c30770e34
+[z03]: https://crt.sh/?q=2b8f1b57330dbba2d07a6c51f70ee90ddab9ad8e
+[z04]: https://crt.sh/?q=7f95276d4951499fd756df344aa24fb38ceaf678
+[z05]: https://crt.sh/?q=ca7788c32da1e4b7863a4fb57d00b55ddacbc7f9
+[z06]: https://crt.sh/?q=d1eb23a46d17d68fd92564c2f1f1601764d8e349
+[z07]: https://acme.zerossl.com/v2/DV90
 [ss01]: https://www.ssl.com/
+[ss02]: https://crt.sh/?q=33ee4e370a8d90fd4b1445e672226c4b829cc6d2
+[ss03]: https://crt.sh/?q=b7ab3308d1ea4477ba1480125a6fbda936490cbb
+[ss04]: https://acme.ssl.com/sslcom-dv-rsa
+[ss05]: https://acme.ssl.com/sslcom-dv-ecc
