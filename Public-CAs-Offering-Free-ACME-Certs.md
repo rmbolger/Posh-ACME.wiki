@@ -22,6 +22,8 @@ As more and more public certificate authorities hop on the [ACME][rfc00] bandwag
 
 Some of the features in the ACME protocol are optional. Others are mandatory, but not implemented yet by some implementations. Here is the status of those various features in each CA.
 
+*NOTE: Multi-perspective validation is not technically part of the ACME protocol. But it is an important security feature for the integrity of domain validation.*
+
 | Name                       | [External<br />Account Binding][rfc01] | [Multi-perspective<br />Validation][le05] | [Account<br />Key Rollover][rfc02] | [Account<br />Deactivation][rfc03] | [Account<br />Orders][rfc04] | [IP Address<br />Identifiers][rfc05] | [Pre-Authorization][rfc06] | [Authorization<br />Deactivation][rfc07] | [Cert<br />Revocation][rfc08]             | [Challenge<br />Retrying][rfc09]             |
 | ----                       | :------------------------------------: | :---------------------------------------: | :--------------------------------: | :--------------------------------: | :--------------------------: | :----------------------------------: | :------------------------: | :--------------------------------------: | :---------------------------:             | :------------------------------:             |
 | [Let's&nbsp;Encrypt][le01] | n/a                                    | :heavy_check_mark:                        | :heavy_check_mark:                 | :heavy_check_mark:                 | :x: *([Planned][le07])*      | :x: *([Planned][le08])*              | :x:                        | :heavy_check_mark:                       | :heavy_check_mark:                        | :x:                                          |
