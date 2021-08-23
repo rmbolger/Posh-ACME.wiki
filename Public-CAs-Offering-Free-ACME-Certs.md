@@ -4,12 +4,12 @@ As more and more public certificate authorities hop on the [ACME][rfc00] bandwag
 
 ## ACME CA Info
 
-| Name                       | Free SAN Limit | Free Wildcards     | Chain Info                                                              | Rate Limits    | Directory Endpoint                         | Notes                                                    |
-| ----                       | -------------- | :------------:     | ----------                                                              | -----------    | ------------------                         | -----                                                    |
-| [Let's&nbsp;Encrypt][le01] | 100 names      | :heavy_check_mark: | [Chains][le06]                                                          | [Policy][le02] | [RSA + ECC][le10]                          | [Service Status][le09]<br />[Staging Environment][le03]  |
-| [BuyPass][bp01]            | 5 names        | :x:                | [Roots][bp04]                                                           | [Policy][bp02] | [RSA + ECC][bp05]                          | [Test Environment][bp03]                                 |
-| [ZeroSSL][z01]             | ??             | :heavy_check_mark: | RSA [Iss][z02]/[Root][z03]<br />ECC [Iss1][z04]/[Iss2][z05]/[Root][z06] | ??             | [RSA + ECC][z07]                           |                                                          |
-| [SSL.com][ss01]            | 1 name + www   | :x:                | RSA [Iss][ss02]/[Root][ss03]<br />ECC ??                                | ??             | [RSA][ss04]<br />[ECC][ss05] (Not Working) | See Warning below                                        |
+| Name                       | Free SAN Limit | Free Wildcards     | Chain Info                                                              | Rate Limits    | Directory Endpoint           | Notes                                                    |
+| ----                       | -------------- | :------------:     | ----------                                                              | -----------    | ------------------           | -----                                                    |
+| [Let's&nbsp;Encrypt][le01] | 100 names      | :heavy_check_mark: | [Chains][le06]                                                          | [Policy][le02] | [RSA + ECC][le10]            | [Service Status][le09]<br />[Staging Environment][le03]  |
+| [BuyPass][bp01]            | 5 names        | :x:                | [Roots][bp04]                                                           | [Policy][bp02] | [RSA + ECC][bp05]            | [Test Environment][bp03]                                 |
+| [ZeroSSL][z01]             | ??             | :heavy_check_mark: | RSA [Iss][z02]/[Root][z03]<br />ECC [Iss1][z04]/[Iss2][z05]/[Root][z06] | ??             | [RSA + ECC][z07]             |                                                          |
+| [SSL.com][ss01]            | 1 name + www   | :x:                | RSA [Iss][ss02]/[Root][ss03]<br />ECC [Iss][ss06]/[Root][ss07]          | ??             | [RSA][ss04]<br />[ECC][ss05] | See Warning below                                        |
 
 * All listed CAs currently issue free certs with 90-day lifetimes.
 * Wildcard names (if supported) count towards Subject Alternative Name (SAN) limits.
@@ -17,7 +17,6 @@ As more and more public certificate authorities hop on the [ACME][rfc00] bandwag
 * Using Let's Encrypt's ECDSA chain currently requires your ACME account be [added to an allow-list](https://community.letsencrypt.org/t/ecdsa-availability-in-production-environment/150679).
 * ZeroSSL supports a custom REST API that some clients use instead of pure ACME.
 * **SSL.com Warning:** If your SSL.com account has funds available, you will be charged for a paid 1-year certificate instead of a free 90-day certificate. There is no known way to request only a free certificate.
-* SSL.com's ECC endpoint currently throws "badCSR" errors at the order finalization stage.
 
 ## ACME Spec and Feature Support
 
@@ -77,3 +76,5 @@ Some of the features in the ACME protocol are optional. Others are mandatory, bu
 [ss03]: https://crt.sh/?q=b7ab3308d1ea4477ba1480125a6fbda936490cbb
 [ss04]: https://acme.ssl.com/sslcom-dv-rsa
 [ss05]: https://acme.ssl.com/sslcom-dv-ecc
+[ss06]: https://crt.sh/?q=9219612e901c4904f9835ee8c2add54ff0b797fd
+[ss07]: https://crt.sh/?q=c3197c3924e654af1bc4ab20957ae2c30e13026a
