@@ -20,7 +20,7 @@ As more public certificate authorities hop on the [ACME][rfc00] bandwagon, it is
 
 ## ACME Spec and Feature Support
 
-Some of the features in the ACME protocol are optional. Others are mandatory, but not implemented yet by some implementations. Here is the status of those various features in each CA.
+Some of the features in the ACME protocol are optional. Others are mandatory, but not yet supported by some implementations. Here is the status of those various features in each CA.
 
 *NOTE: Multi-perspective validation is not technically part of the ACME protocol. But it is an important security feature for the integrity of domain validation.*
 
