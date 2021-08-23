@@ -7,14 +7,14 @@ As more and more public certificate authorities hop on the [ACME][rfc00] bandwag
 | Name                       | Free SAN Limit | Free Wildcards     | Chain Info                                                              | Rate Limits    | Directory Endpoint           | Notes                                                    |
 | ----                       | -------------- | :------------:     | ----------                                                              | -----------    | ------------------           | -----                                                    |
 | [Let's&nbsp;Encrypt][le01] | 100 names      | :heavy_check_mark: | [Chains][le06]                                                          | [Policy][le02] | [RSA + ECC][le10]            | [Service Status][le09]<br />[Staging Environment][le03]  |
-| [BuyPass][bp01]            | 5 names        | :x:                | [Roots][bp04]                                                           | [Policy][bp02] | [RSA + ECC][bp05]            | [Test Environment][bp03]                                 |
+| [BuyPass][bp01]            | 5 names        | :x:                | [Roots][bp04] "Go SSL"                                                  | [Policy][bp02] | [RSA + ECC][bp05]            | [Test Environment][bp03]                                 |
 | [ZeroSSL][z01]             | ??             | :heavy_check_mark: | RSA [Iss][z02]/[Root][z03]<br />ECC [Iss1][z04]/[Iss2][z05]/[Root][z06] | ??             | [RSA + ECC][z07]             |                                                          |
 | [SSL.com][ss01]            | 1 name + www   | :x:                | RSA [Iss][ss02]/[Root][ss03]<br />ECC [Iss][ss06]/[Root][ss07]          | ??             | [RSA][ss04]<br />[ECC][ss05] | See Warning below                                        |
 
 * All listed CAs currently issue free certs with 90-day lifetimes.
 * Wildcard names (if supported) count towards Subject Alternative Name (SAN) limits.
 * `1 name + www` means one domain name plus its www name variant such as `example.com` and `www.example.com`
-* Using Let's Encrypt's ECDSA chain currently requires your ACME account be [added to an allow-list](https://community.letsencrypt.org/t/ecdsa-availability-in-production-environment/150679).
+* Using Let's Encrypt's ECDSA-only chain currently requires your ACME account be [added to an allow-list](https://community.letsencrypt.org/t/ecdsa-availability-in-production-environment/150679). Otherwise, your ECDSA cert will be signed by the RSA chain.
 * ZeroSSL supports a custom REST API that some clients use instead of pure ACME.
 * **SSL.com Warning:** If your SSL.com account has funds available, you will be charged for a paid 1-year certificate instead of a free 90-day certificate. There is no known way to request only a free certificate.
 
@@ -34,7 +34,7 @@ Some of the features in the ACME protocol are optional. Others are mandatory, bu
 * :x: = Feature unsupported
 * :warning: = Feature partially supported.
 * :question: = Support unknown or untested
-* SSL.com's throws "Missing Token Exception" errors when making calls against Account endpoints which is why those features are labeled Unsupported.
+* SSL.com throws "Missing Authentication Token" errors when making calls against Account endpoints which is why those features are labeled Unsupported.
 * ZeroSSL does support IP address based certificates, but not via the ACME protocol.
 
 
