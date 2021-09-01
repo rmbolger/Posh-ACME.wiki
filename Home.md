@@ -1,24 +1,8 @@
 # Current Content
 
-[[Frequently Asked Questions (FAQ)]]
+All wiki content for Posh-ACME 4.x and beyond has been moved to a new Posh-ACME documentation site here:
 
-[[List of Supported DNS Providers]]
-
-[[List of Supported HTTP Plugins]]
-
-[Tutorial](https://github.com/rmbolger/Posh-ACME/blob/main/Tutorial.md)
-
-[DNS Plugin Development Guide](https://github.com/rmbolger/Posh-ACME/blob/main/Posh-ACME/Plugins/README.md)
-
-[[Troubleshooting DNS Challenge Validation]]
-
-[[(Advanced) Using an Alternate Config Location]]
-
-[[(Advanced) Custom Challenge Validation]]
-
-[[Guides and Articles Around the Web]]
-
-[[Development Notes]]
+https://poshac.me/docs/
 
 # 3.x and Earlier Content
 
