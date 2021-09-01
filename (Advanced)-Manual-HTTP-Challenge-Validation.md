@@ -1,3 +1,5 @@
+**NOTE:** This content is out of date. Posh-ACME 4.x and newer supports plugins for HTTP validation.
+
 # (Advanced) Manual HTTP Challenge Validation
 
 - [Intro](#intro)
