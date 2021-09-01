@@ -1,3 +1,5 @@
+**NOTE:** This content is out of date. In Posh-ACME 4.x and newer, you can now use the [WebSelfHost](https://poshac.me/docs/v4/Plugins/WebSelfHost/) plugin.
+
 # How To Self Host HTTP Challenges
 
 - [Intro](#intro)
