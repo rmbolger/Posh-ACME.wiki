@@ -1,3 +1,5 @@
+**NOTE:** This content is out of date. An updated version can be found [here](https://poshac.me/docs/v4/Guides/Custom-Challenge-Validation/).
+
 # (Advanced) Semi-Manual DNS Challenge Validation
 
 - [Intro](#intro)
